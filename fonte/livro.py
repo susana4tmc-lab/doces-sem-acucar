@@ -216,8 +216,8 @@ li { margin-bottom: 0.8mm; }
 table { font-size: 7.4pt; }
 th, td { padding: 1.3mm 2mm; }
 .toc ul { font-size: 10pt; }
-.toc li { margin-bottom: 2.2mm; }
-.toc li.lvl1 { font-size: 9.2pt; margin-left: 6mm; margin-bottom: 1.6mm; }
+.toc li { margin-bottom: 1.5mm; }
+.toc li.lvl1 { font-size: 9pt; margin-left: 6mm; margin-bottom: 1mm; }
 .intro p { font-size: 9.2pt; }
 .divider { height: 175mm; }
 .dv { width: 100mm; padding: 11mm 9mm; border-width: 4px; }
