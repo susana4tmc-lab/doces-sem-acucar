@@ -20,6 +20,7 @@ IMG = [
     ("Minipizza", "minipizza", "#7B5EA7"),
     ("Bolo de cenoura", "cenoura", "#4E8B3A"),
     ("Bolo de caneca", "caneca", "#C9667A"),
+    ("Bolachas de amêndoa", "bolachas", "#2C4A7A"),
 ]
 
 

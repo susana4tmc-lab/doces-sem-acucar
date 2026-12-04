@@ -30,6 +30,7 @@ Oct 20, 2026 · @Susana
    - Minipizza doce de banana
    - Bolo de cenoura e chocolate
    - Bolo de caneca de cenoura e alfarroba
+   - Bolachas de amêndoa
 6. Dicas para habituar o paladar
 7. Alergias e intolerâncias
 
@@ -714,6 +715,32 @@ Um doce em poucos minutos, feito no micro-ondas.
 
 *Receita da turma do 6.º E — projeto do Dia da Alimentação 2026.*
 
+### Bolachas de amêndoa
+
+&#91;image: Ilustração das bolachas de amêndoa\]
+
+Só três ingredientes, sem farinha de trigo: as tâmaras fazem de açúcar.
+
+**Tempo:** 15 min + 5–8 min de forno · **Forno:** 220 °C · **Doses:** cerca de 20 bolachas
+
+**Ingredientes**
+
+- 200 g de farinha de amêndoa
+- 100 g de tâmaras sem caroço
+- 25 ml de água morna
+
+**Preparação**
+
+1. Aquecer o forno a 220 °C e forrar um tabuleiro com papel vegetal.
+2. Triturar a farinha de amêndoa com as tâmaras no processador.
+3. Juntar a água morna e triturar até a massa se juntar.
+4. Fazer bolinhas, pô-las no tabuleiro e espalmá-las com a palma da mão.
+5. Levar ao forno 5 a 8 minutos, até alourarem nas bordas. Deixar arrefecer no tabuleiro: endurecem ao arrefecer.
+
+**Dica:** com o forno tão quente, vigiar a partir dos 5 minutos, porque a amêndoa queima depressa. Se as tâmaras estiverem muito secas, demolhar 10 minutos em água morna. Sem glúten, sem lactose e sem ovo, mas com frutos secos.
+
+*Receita da família da Constança e da Benedita Marques.*
+
 ## Dicas para habituar o paladar
 
 1. Reduzir aos poucos: o paladar adapta-se em poucas semanas.
@@ -774,6 +801,7 @@ São das alergias mais frequentes e podem ser graves. Nas receitas em que são d
 | Minipizza doce de banana | Aveia\* | Se usar leite | Sim | — |
 | Bolo de cenoura e chocolate | Aveia\* (trigo na versão com banana) | — | Sim | Opcional |
 | Bolo de caneca de cenoura e alfarroba | Aveia\* | Sim (iogurte) | Sim | — |
+| Bolachas de amêndoa | — | — | — | Sim |
 
 \* Sem glúten apenas se a aveia for certificada "sem glúten".
 

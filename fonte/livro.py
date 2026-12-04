@@ -28,6 +28,7 @@ IMAGES = {
     "Minipizza": ("minipizza-retro.png", "#7B5EA7"),
     "Bolo de cenoura": ("cenoura-retro.png", "#4E8B3A"),
     "Bolo de caneca": ("caneca-retro.png", "#C9667A"),
+    "Bolachas de amêndoa": ("bolachas-retro.png", "#2C4A7A"),
 }
 
 
@@ -155,7 +156,7 @@ li {{ margin-bottom: 1.2mm; }}
 table {{ width: 100%; border-collapse: separate; border-spacing: 0; margin: 2mm 0 5mm; font-size: 9.5pt;
   border: 2px solid #3B2414; border-radius: 6px; overflow: hidden; }}
 th {{ background: #3E9C9A; color: #fff; font-family: Fredoka; font-weight: 600; text-align: left; padding: 2mm 3mm; }}
-td {{ padding: 1.5mm 3mm; border-top: 1px solid #E8D9BF; vertical-align: top; }}
+td {{ padding: 1.2mm 3mm; border-top: 1px solid #E8D9BF; vertical-align: top; }}
 tr {{ break-inside: avoid; }}
 .pb {{ break-before: page; }}
 tr:nth-child(even) td {{ background: #FBF1DF; }}
