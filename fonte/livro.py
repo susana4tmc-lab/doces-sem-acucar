@@ -24,6 +24,10 @@ IMAGES = {
     "Bolo Red Velvet": ("redvelvet-retro.png", "#C24A6A"),
     "Salame": ("salame-retro.png", "#2F6B4F"),
     "Doce de abóbora": ("abobora-retro.png", "#C8642A"),
+    "Pizza doce": ("pizza-retro.png", "#3E7CB1"),
+    "Minipizza": ("minipizza-retro.png", "#7B5EA7"),
+    "Bolo de cenoura": ("cenoura-retro.png", "#4E8B3A"),
+    "Bolo de caneca": ("caneca-retro.png", "#C9667A"),
 }
 
 
@@ -88,6 +92,8 @@ def recipe_page(title, body):
         items = [i.strip() for i in meta_lines[0].split("·")]
         meta = "".join(f'<span class="pill">{markdown.markdown(i)[3:-4]}</span>' for i in items)
     longcls = " long" if ingr.count("\n- ") + 1 > 9 or len(body) > 1400 else ""
+    if len(body) > 1600:
+        longcls += " xlong"
     return f'''<section class="recipe{longcls}" id="{sid}" style="--accent:{color}">
   <h3 class="rtitle">{html.escape(title)}</h3>
   {f'<img class="hero" src="file://{S}/{img}">' if img else ''}
@@ -149,14 +155,14 @@ li {{ margin-bottom: 1.2mm; }}
 table {{ width: 100%; border-collapse: separate; border-spacing: 0; margin: 2mm 0 5mm; font-size: 9.5pt;
   border: 2px solid #3B2414; border-radius: 6px; overflow: hidden; }}
 th {{ background: #3E9C9A; color: #fff; font-family: Fredoka; font-weight: 600; text-align: left; padding: 2mm 3mm; }}
-td {{ padding: 2mm 3mm; border-top: 1px solid #E8D9BF; vertical-align: top; }}
+td {{ padding: 1.5mm 3mm; border-top: 1px solid #E8D9BF; vertical-align: top; }}
 tr {{ break-inside: avoid; }}
 .pb {{ break-before: page; }}
 tr:nth-child(even) td {{ background: #FBF1DF; }}
 .toc h2 {{ margin-bottom: 8mm; }}
 .toc ul {{ list-style: none; padding: 0; font-family: Fredoka; font-size: 13pt; }}
-.toc li {{ margin: 0 0 3.5mm; }}
-.toc li.lvl1 {{ margin-left: 9mm; font-size: 12pt; margin-bottom: 2.5mm; }}
+.toc li {{ margin: 0 0 2.6mm; }}
+.toc li.lvl1 {{ margin-left: 9mm; font-size: 11.5pt; margin-bottom: 1.6mm; }}
 .toc li.lvl1::before {{ content: "● "; color: #E2703A; font-size: 8pt; }}
 .toc a {{ color: #3B2414; text-decoration: none; }}
 .toc a::after {{ content: leader(". ") target-counter(attr(href), page); color: #B07A44; }}
@@ -170,6 +176,7 @@ tr:nth-child(even) td {{ background: #FBF1DF; }}
 .recipe .rtitle {{ font-family: Pacifico; font-weight: normal; font-size: 22pt; color: var(--accent); margin: 0 0 3mm; }}
 .hero {{ display: block; width: 116mm; margin: 0 auto 3mm; border-radius: 10px; }}
 .long .hero {{ width: 92mm; }}
+.xlong .hero {{ width: 74mm; }}
 .tip, .cols {{ break-inside: avoid; }}
 #agradecimentos {{ break-before: auto; margin-top: 12mm; }}
 .desc p {{ font-size: 11pt; font-style: italic; margin-bottom: 3mm; }}

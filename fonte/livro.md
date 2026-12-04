@@ -26,6 +26,10 @@ Oct 20, 2026 · @Susana
    - Bolo Red Velvet
    - Salame de chocolate
    - Doce de abóbora, maçã e laranja
+   - Pizza doce de chocolate e morangos
+   - Minipizza doce de banana
+   - Bolo de cenoura e chocolate
+   - Bolo de caneca de cenoura e alfarroba
 6. Dicas para habituar o paladar
 7. Alergias e intolerâncias
 
@@ -44,6 +48,8 @@ São receitas simples, com ingredientes fáceis de encontrar. Experimentem-nas c
 Um agradecimento muito especial aos professores do PES (Promoção e Educação para a Saúde), pela colaboração e pelo empenho nesta parceria que, todos os anos, se desenvolve com a Saúde Escolar.
 
 Obrigado também aos alunos, à Associação de Pais e a todos os que partilharam as suas receitas.
+
+Um obrigado especial à turma do 6.º E, que fez das receitas sem açúcar o seu projeto de turma no Dia da Alimentação e trouxe quatro receitas a este livro.
 
 *Equipa de Saúde Escolar · UCC Loures*
 
@@ -582,6 +588,132 @@ Um doce para barrar adoçado só com a abóbora e a maçã. Faz-se num tacho, se
 
 *Receita para Bimby de Cláudia Martins, partilhada pela professora Sílvia Pereira e adaptada para cozinhar no tacho.*
 
+### Pizza doce de chocolate e morangos
+
+&#91;image: Ilustração da pizza doce de chocolate e morangos\]
+
+O chocolate encontra a fruta, e as tâmaras dão a doçura.
+
+**Tempo:** 20 min · **Forno:** 180 °C, 8–10 min · **Doses:** 6–8 fatias
+
+**Ingredientes**
+
+- 1 base fina de pizza, de preferência integral e sem açúcar
+- 1 colher de chá de azeite (opcional)
+- 1 chávena de morangos lavados e fatiados
+- 6 tâmaras sem caroço
+- 2 colheres de sopa de cacau 100%, sem açúcar
+- 4 colheres de sopa de iogurte natural sem açúcar
+- 2 a 3 colheres de sopa de água morna ou leite
+
+**Preparação**
+
+1. Aquecer o forno a 180 °C. Pôr a base numa forma, picá-la com um garfo e, se quiser, pincelar com azeite.
+2. Levar ao forno 8 a 10 minutos, até ficar dourada e estaladiça. Deixar arrefecer.
+3. Demolhar as tâmaras em água quente 10 minutos e escorrer.
+4. Triturar as tâmaras com o cacau, o iogurte e um pouco de água ou leite, até ficar um creme liso.
+5. Espalhar o creme sobre a base fria, cobrir com os morangos e servir às fatias.
+
+**Dica:** muitas bases de pizza compradas levam açúcar: ler o rótulo. Também se pode usar a base de banana da receita seguinte.
+
+*Receita da turma do 6.º E — projeto do Dia da Alimentação 2026.*
+
+### Minipizza doce de banana
+
+&#91;image: Ilustração da minipizza doce de banana\]
+
+Uma base feita na frigideira, com creme de cacau e fruta fresca por cima.
+
+**Tempo:** 15 min · **Forno:** não precisa (frigideira) · **Doses:** 1 minipizza
+
+**Ingredientes**
+
+- 1 banana muito madura, mais 1 colher de sopa para o creme
+- 1 ovo
+- 3 colheres de sopa de farinha de aveia
+- ½ colher de chá de fermento em pó
+- 1 colher de sopa de cacau 100%, sem açúcar
+- 2 colheres de sopa de leite ou bebida vegetal sem açúcar
+- Morangos, rodelas de banana e mirtilos para decorar
+- Canela (opcional)
+
+**Preparação**
+
+1. Esmagar a banana com um garfo e guardar 1 colher de sopa para o creme. Juntar o ovo, a farinha de aveia e o fermento e mexer bem.
+2. Aquecer uma frigideira antiaderente em lume baixo. Deitar a massa e espalhá-la num círculo de cerca de 15 cm.
+3. Cozinhar 3 a 4 minutos, virar e cozinhar mais 2 a 3 minutos.
+4. Numa taça pequena, misturar o cacau com o leite e a banana guardada, até ficar um creme.
+5. Pôr a base num prato, espalhar o creme e decorar com a fruta. Polvilhar com canela, se quiser.
+
+**Dica:** o truque do grupo é a banana madura, que adoça a base e o creme sem açúcar nem mel. Para mais pessoas, multiplicar a receita e fazer uma base de cada vez.
+
+*Receita da turma do 6.º E — projeto do Dia da Alimentação 2026.*
+
+### Bolo de cenoura e chocolate
+
+&#91;image: Ilustração do bolo de cenoura e chocolate\]
+
+Duas propostas da turma num só bolo: com tâmaras ou com banana.
+
+**Tempo:** 20 min + 35–45 min de forno · **Forno:** 180 °C · **Doses:** 10–12 fatias
+
+**Ingredientes**
+
+- 3 cenouras médias, descascadas
+- 3 ovos
+- 1 chávena de tâmaras Medjool sem caroço (+3 para a cobertura)
+- ⅓ de chávena de óleo de coco derretido
+- 2 chávenas de farinha de aveia
+- ½ chávena de bebida vegetal sem açúcar (+6 colheres de sopa para a cobertura)
+- 1 colher de sopa rasa de fermento
+- 3 colheres de sopa de cacau 100% (cobertura)
+- Canela e nozes picadas (opcional)
+
+**Preparação**
+
+1. Aquecer o forno a 180 °C e untar uma forma de 20–22 cm, ou forrá-la com papel vegetal.
+2. Demolhar todas as tâmaras em água quente 10 minutos, escorrer e guardar 3 para a cobertura.
+3. Triturar as cenouras, os ovos, as tâmaras, o óleo de coco e a ½ chávena de bebida vegetal até ficar um creme.
+4. Passar para uma tigela, envolver a farinha de aveia e a canela e, por fim, o fermento.
+5. Levar ao forno 35 a 45 minutos, até o palito sair seco. Deixar arrefecer.
+6. Cobertura: triturar as 3 tâmaras com o cacau e a bebida vegetal e aquecer 2 a 3 minutos em lume brando, a mexer.
+7. Espalhar sobre o bolo frio e decorar com nozes, se quiser.
+
+**Dica:** versão com banana: 2 bananas maduras na massa e 1 na cobertura em vez das tâmaras; 2½ chávenas de farinha de trigo em vez da aveia; azeite suave em vez do óleo de coco.
+
+*Receita da turma do 6.º E, a partir das propostas de dois grupos — projeto do Dia da Alimentação 2026.*
+
+### Bolo de caneca de cenoura e alfarroba
+
+&#91;image: Ilustração do bolo de caneca de cenoura e alfarroba\]
+
+Um doce em poucos minutos, feito no micro-ondas.
+
+**Tempo:** 7 min · **Forno:** micro-ondas · **Doses:** 1 caneca
+
+**Ingredientes**
+
+- 1 ovo
+- ½ banana muito madura, esmagada
+- 2 colheres de sopa de iogurte natural sem açúcar
+- 1 colher de chá de óleo de coco
+- 2 colheres de sopa de cenoura ralada bem fina
+- 2 colheres de sopa de farinha de aveia
+- 1 colher de sopa de farinha de alfarroba
+- ¼ de colher de chá de fermento em pó
+
+**Preparação**
+
+1. Untar levemente uma caneca grande própria para micro-ondas, com pelo menos 300 ml.
+2. Bater o ovo com a banana, o iogurte e o óleo de coco.
+3. Juntar a cenoura, as farinhas e o fermento e mexer até ficar uniforme. A caneca não deve ficar mais de meio cheia.
+4. Levar ao micro-ondas a 800 W durante 1 minuto e 30 segundos. Se o centro ainda estiver húmido, juntar mais 10 a 15 segundos de cada vez.
+5. Deixar repousar 1 minuto antes de comer.
+
+**Dica:** a alfarroba dá cor e um sabor parecido com o do cacau. A caneca sai muito quente: um adulto tira-a do micro-ondas.
+
+*Receita da turma do 6.º E — projeto do Dia da Alimentação 2026.*
+
 ## Dicas para habituar o paladar
 
 1. Reduzir aos poucos: o paladar adapta-se em poucas semanas.
@@ -638,6 +770,10 @@ São das alergias mais frequentes e podem ser graves. Nas receitas em que são d
 | Bolo Red Velvet | Sim (espelta) | Sim (natas) | Sim | — |
 | Salame de chocolate | Ver rótulo | Ver rótulo | — | Sim (e amendoim) |
 | Doce de abóbora, maçã e laranja | — | — | — | — |
+| Pizza doce de chocolate e morangos | Sim (base) | Sim (iogurte) | — | — |
+| Minipizza doce de banana | Aveia\* | Se usar leite | Sim | — |
+| Bolo de cenoura e chocolate | Aveia\* (trigo na versão com banana) | — | Sim | Opcional |
+| Bolo de caneca de cenoura e alfarroba | Aveia\* | Sim (iogurte) | Sim | — |
 
 \* Sem glúten apenas se a aveia for certificada "sem glúten".
 

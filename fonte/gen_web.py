@@ -16,6 +16,10 @@ IMG = [
     ("Bolo Red Velvet", "redvelvet", "#C24A6A"),
     ("Salame", "salame", "#2F6B4F"),
     ("Doce de abóbora", "abobora", "#C8642A"),
+    ("Pizza doce", "pizza", "#3E7CB1"),
+    ("Minipizza", "minipizza", "#7B5EA7"),
+    ("Bolo de cenoura", "cenoura", "#4E8B3A"),
+    ("Bolo de caneca", "caneca", "#C9667A"),
 ]
 
 
