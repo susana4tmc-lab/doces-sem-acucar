@@ -23,13 +23,15 @@ Regra combinada: **sempre que o livro muda, atualizam-se as três versões** (A4
    e acrescentar a entrada em `IMAGES` (livro.py) e em `IMG` (gen_web.py), com a cor de fundo.
 4. Gerar:
    ```
-   python3 livro.py <pasta> livro.md "Doces sem açúcar - Receitas para a Família.pdf"
+   python3 fit.py <pasta> livro.md "Doces sem açúcar - Receitas para a Família.pdf"   # A4; encolhe a ilustração de quem passar de uma página
    python3 livro.py <pasta> livro.md a5.pdf a5
    python3 impor.py a5.pdf "Doces sem açúcar - Livrinho A5 para imprimir.pdf"
    python3 gen_web.py <pasta> livro.md ../index.html
    ```
    Para o site, copiar também as ilustrações novas para `../img/` em JPG (1200 px, qualidade 84).
    O ícone da app (queque retro) gera-se com `python3 icone.py <pasta> ../icons`; o `manifest.webmanifest` na raiz dá o nome "Doces" e as cores quando os pais põem o site no ecrã do telemóvel.
+   A pesquisa "O que tenho em casa?" da página online usa `ingredientes.py`: reconhece os ingredientes de cada receita
+   (alternativas com "ou", opcionais, básicos de despensa). Se aparecer um ingrediente novo, acrescentá-lo a `VOCAB`.
 5. Fazer commit e push: o Vercel publica sozinho.
 
 Verificar sempre: cada receita cabe numa página no A4 (`.long` reduz a imagem quando há mais de 9 ingredientes);

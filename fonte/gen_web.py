@@ -1,6 +1,8 @@
 """Gera a versão online (telemóvel) do livro 'Doces sem açúcar' a partir do markdown exportado."""
 import re, sys, json, html
-import markdown
+import markdown, os, importlib.util
+_sp = importlib.util.spec_from_file_location("ingredientes", os.path.join(os.path.dirname(os.path.abspath(__file__)), "ingredientes.py"))
+ING = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(ING)
 
 S, md_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
 src = open(md_path, encoding="utf-8").read()
@@ -90,17 +92,26 @@ for title, body in sections:
                 credit, rest = cm.group(1), rest[: cm.start()].strip()
             tip = rest[:1].upper() + rest[1:]
             img, color = next(((f, c) for k, f, c in IMG if rt.startswith(k)), ("capa", "#E2703A"))
+            need, opt = ING.needs(items(mm.group(1)))
             al = next((v for k, v in allerg.items() if k.split("…")[0][:18] == rt.split("…")[0][:18]), None)
             recipes.append({
                 "id": slug(rt), "title": rt, "desc": inline(desc), "meta": meta, "img": f"img/{img}.jpg",
                 "color": color, "ingr": [inline(x) for x in items(mm.group(1))],
                 "prep": [inline(x) for x in items(mm.group(2))], "tip": inline(tip), "credit": credit,
-                "allerg": al,
+                "allerg": al, "need": need, "opt": opt,
             })
     else:
         chapters.append({"id": "ler-" + slug(title), "title": title, "html": md(body)})
 
-DATA = json.dumps({"recipes": recipes, "chapters": chapters}, ensure_ascii=False)
+from collections import Counter
+_freq = Counter(k for r in recipes for grp in r["need"] + r["opt"] for k in grp)
+for r in recipes:
+    for grp in r["need"]:
+        for k in grp:
+            for x in ING.SATISFY.get(k, []):
+                _freq.setdefault(x, 0)
+PANTRY = [k for k, _ in sorted(_freq.items(), key=lambda kv: (-kv[1], kv[0]))]
+DATA = json.dumps({"recipes": recipes, "chapters": chapters, "pantry": PANTRY, "sat": ING.SATISFY}, ensure_ascii=False)
 
 page = r'''<!doctype html>
 <html lang="pt">
@@ -185,6 +196,25 @@ section.block { padding-block: 26px 8px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
 .filters button { border: 2px solid var(--ink); background: var(--card); border-radius: 999px; padding: 5px 13px; font-family: var(--label); font-size: .88rem; }
 .filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+/* o que tenho em casa */
+.pantry { background: var(--card); border: 3px solid var(--ink); border-radius: 22px; padding: 16px 16px 14px; margin-bottom: 22px; }
+.pantry h2 { font-size: 1.55rem; margin: 0 0 4px; }
+.pantry p.lead { margin: 0 0 12px; color: var(--ink-soft); font-size: .92rem; }
+.pantry .row { display: flex; gap: 8px; }
+.pantry input[type=search] { flex: 1; min-width: 0; font: inherit; font-size: 1rem; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); }
+.pantry input[type=search]:focus { outline: 3px solid var(--mustard); outline-offset: 1px; }
+.pantry .clear { border: 2px solid var(--ink); background: var(--card); border-radius: 999px; padding: 6px 14px; font-family: var(--label); font-size: .85rem; color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.chips button { border: 2px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 5px 12px; font-family: var(--label); font-size: .86rem; }
+.chips button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+.chips button[aria-pressed="true"]::before { content: "✓ "; }
+.more { margin-top: 8px; border: 0; background: none; padding: 4px 0; font-family: var(--label); font-weight: 500; color: var(--cherry); text-decoration: underline; }
+.pantry small.note { display: block; margin-top: 10px; color: var(--ink-soft); font-size: .8rem; }
+.res { font-family: var(--label); font-size: .82rem; font-weight: 500; border-radius: 8px; padding: 2px 8px; justify-self: start; }
+.res.ok { background: var(--teal); color: #fff; }
+.res.miss { background: var(--chip); color: var(--ink); border: 1.5px solid var(--line); }
+.grouphead { grid-column: 1 / -1; font-family: var(--label); font-weight: 600; font-size: 1rem; margin: 6px 0 -4px; color: var(--ink); }
 
 /* cartões */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
@@ -289,6 +319,15 @@ const store = {
 };
 const FILTERS = [["todas", "Todas"], ["gluten", "Sem glúten"], ["lactose", "Sem lactose"], ["ovo", "Sem ovo"], ["frutos", "Sem frutos secos"], ["forno", "Sem forno"]];
 let filter = "todas";
+let have = new Set((store.get("doces-tenho") || []).filter(k => DATA.pantry.includes(k)));
+let chipsOpen = false;
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const sat = k => DATA.sat[k] || [k];
+const hasGroup = g => g.some(k => sat(k).some(x => have.has(x)));
+function rank(r) {
+  const missing = r.need.filter(g => !hasGroup(g));
+  return { missing, got: r.need.length - missing.length };
+}
 const ALN = { gluten: "Glúten", lactose: "Lactose", ovo: "Ovo", frutos: "Frutos secos" };
 const free = (r, k) => {
   if (k === "forno") return /não precisa/i.test(r.meta.Forno || "");
@@ -298,9 +337,56 @@ const free = (r, k) => {
   return v === "—" || v === "Opcional";
 };
 
+function card(r, info) {
+  const badge = !info ? "" : info.missing.length === 0
+    ? `<span class="res ok">Tem tudo!</span>`
+    : `<span class="res miss">Falta: ${esc(info.missing.map(g => g.join(" ou ")).join(", "))}</span>`;
+  return `<a class="rcard" href="#${r.id}" style="--c:${r.color}">
+        <img src="${r.img}" alt="" loading="lazy">
+        <span class="t"><b>${esc(r.title)}</b><small>${esc(r.meta.Tempo || "")}</small>${badge}</span></a>`;
+}
+
+function renderChips() {
+  const box = document.getElementById("chips");
+  if (!box) return;
+  const q = norm(document.getElementById("q").value.trim());
+  const sel = DATA.pantry.filter(k => have.has(k));
+  const rest = DATA.pantry.filter(k => !have.has(k) && (!q || norm(k).includes(q)));
+  const shown = (chipsOpen || q) ? rest : rest.slice(0, Math.max(0, 12 - sel.length));
+  box.innerHTML = [...sel, ...shown].map(k => `<button type="button" data-k="${esc(k)}" aria-pressed="${have.has(k)}">${esc(k)}</button>`).join("") ||
+    `<span class="note" style="color:var(--ink-soft);font-size:.88rem">Nenhum ingrediente com esse nome no livro.</span>`;
+  document.getElementById("more").hidden = !!q;
+  document.getElementById("more").textContent = chipsOpen ? "Mostrar menos" : "Ver todos os ingredientes";
+  document.getElementById("clear").hidden = have.size === 0;
+}
+
+function renderGrid() {
+  const pool = DATA.recipes.filter(r => filter === "todas" || free(r, filter));
+  const grid = document.getElementById("grid");
+  const count = document.getElementById("count");
+  document.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filter));
+  if (!have.size) {
+    count.textContent = `${pool.length} de ${DATA.recipes.length}`;
+    grid.innerHTML = pool.map(r => card(r)).join("") || `<p class="empty">Nenhuma receita com este filtro.</p>`;
+    return;
+  }
+  const scored = pool.map(r => ({ r, i: rank(r) })).filter(x => x.i.got > 0 && x.i.missing.length <= 2)
+    .sort((a, b) => a.i.missing.length - b.i.missing.length || b.i.got - a.i.got);
+  const ready = scored.filter(x => !x.i.missing.length), near = scored.filter(x => x.i.missing.length);
+  count.textContent = `${scored.length} receita${scored.length === 1 ? "" : "s"}`;
+  grid.innerHTML = (ready.length ? `<p class="grouphead">Pode fazer já</p>` + ready.map(x => card(x.r, x.i)).join("") : "") +
+    (near.length ? `<p class="grouphead">Falta só um ou dois ingredientes</p>` + near.map(x => card(x.r, x.i)).join("") : "") ||
+    `<p class="empty">Ainda não há receitas com estes ingredientes. Experimente juntar mais alguns, como ovos, banana ou aveia.</p>`;
+}
+
+function toggle(k) {
+  have.has(k) ? have.delete(k) : have.add(k);
+  store.set("doces-tenho", [...have]);
+  renderChips(); renderGrid();
+}
+
 function home() {
   back.hidden = true;
-  const list = DATA.recipes.filter(r => filter === "todas" || free(r, filter));
   app.innerHTML = `
   <div class="hero"><div class="wrap">
     <div class="badge"><h1>Doces sem açúcar</h1><p>Receitas para a família</p></div>
@@ -308,17 +394,23 @@ function home() {
     <p class="sub">Dia da Alimentação 2026 · EB João Villaret · Saúde Escolar UCC Loures</p>
   </div></div>
   <section class="block wrap" aria-labelledby="h-rec">
-    <div class="sechead"><h2 id="h-rec">Receitas</h2><span>${list.length} de ${DATA.recipes.length}</span></div>
+    <div class="pantry" role="search">
+      <h2 id="h-tenho">O que tenho em casa?</h2>
+      <p class="lead">Escolha os ingredientes que tem e vemos que receitas pode fazer.</p>
+      <div class="row">
+        <input type="search" id="q" placeholder="Procurar ingrediente (ex.: banana)" aria-labelledby="h-tenho" autocomplete="off" enterkeyhint="done">
+        <button type="button" class="clear" id="clear" hidden>Limpar</button>
+      </div>
+      <div class="chips" id="chips" aria-label="Ingredientes"></div>
+      <button type="button" class="more" id="more"></button>
+      <small class="note">Contamos que tem água, sal, fermento, canela e baunilha. O leite e a bebida vegetal trocam-se, tal como o azeite e o óleo de coco.</small>
+    </div>
+    <div class="sechead"><h2 id="h-rec">Receitas</h2><span id="count"></span></div>
     <div class="filters" role="group" aria-label="Filtrar receitas">
       ${FILTERS.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${l}</button>`).join("")}
     </div>
-    ${filter === "gluten" ? `<p class="hint" style="margin:-6px 0 14px;font-size:.85rem;color:var(--ink-soft)">Inclui receitas com aveia: usar aveia certificada sem glúten.</p>` : ""}
-    <div class="grid">
-      ${list.map(r => `<a class="rcard" href="#${r.id}" style="--c:${r.color}">
-        <img src="${r.img}" alt="" loading="lazy">
-        <span class="t"><b>${esc(r.title)}</b><small>${esc(r.meta.Tempo || "")}</small></span></a>`).join("") ||
-        `<p class="empty">Nenhuma receita com este filtro.</p>`}
-    </div>
+    <p class="hint" id="ghint" style="margin:-6px 0 14px;font-size:.85rem;color:var(--ink-soft)" hidden>Inclui receitas com aveia: usar aveia certificada sem glúten.</p>
+    <div class="grid" id="grid"></div>
   </section>
   <section class="block wrap"><div class="share">
     <div><h2>Tem uma receita sem açúcar?</h2>
@@ -330,7 +422,22 @@ function home() {
     <div class="reads">${DATA.chapters.map(c => `<a href="#${c.id}">${esc(c.title)}</a>`).join("")}</div>
   </section>
   <section class="partners wrap"><img src="img/contracapa.jpg" alt="Obrigado! Um livro feito em parceria: Agrupamento de Escolas João Villaret, Associação de Pais e UCC Loures."></section>`;
-  app.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; home(); }));
+  app.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => {
+    filter = b.dataset.f; document.getElementById("ghint").hidden = filter !== "gluten"; renderGrid(); }));
+  const q = document.getElementById("q");
+  q.addEventListener("input", renderChips);
+  q.addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    const first = document.querySelector('#chips button[aria-pressed="false"]');
+    if (q.value.trim() && first) { toggle(first.dataset.k); q.value = ""; renderChips(); }
+  });
+  document.getElementById("chips").addEventListener("click", e => {
+    const b = e.target.closest("button[data-k]"); if (!b) return;
+    toggle(b.dataset.k); if (q.value) { q.value = ""; renderChips(); }
+  });
+  document.getElementById("more").addEventListener("click", () => { chipsOpen = !chipsOpen; renderChips(); });
+  document.getElementById("clear").addEventListener("click", () => { have.clear(); store.set("doces-tenho", []); renderChips(); renderGrid(); });
+  renderChips(); renderGrid();
 }
 
 let wake = null;
