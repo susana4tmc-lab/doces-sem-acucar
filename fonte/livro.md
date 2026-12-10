@@ -31,6 +31,17 @@ Oct 20, 2026 · @Susana
    - Bolo de cenoura e chocolate
    - Bolo de caneca de cenoura e alfarroba
    - Bolachas de amêndoa
+   - Bolo de chocolate e banana
+   - Docinhos de abacaxi e maçã
+   - Mousse de iogurte e fruta
+   - Granola de sementes e canela
+   - Crumble de maçã e aveia
+   - Bolo de banana e amêndoa
+   - Tarte de maçã com canela
+   - Bolo de espinafres
+   - Cheesecake de limão em copos
+   - Panquecas de morango e aveia
+   - Bolo de cenoura, maçã e aveia
 6. Dicas para habituar o paladar
 7. Alergias e intolerâncias
 
@@ -51,6 +62,8 @@ Um agradecimento muito especial aos professores do PES (Promoção e Educação 
 Obrigado também aos alunos, à Associação de Pais e a todos os que partilharam as suas receitas.
 
 Um obrigado especial à turma do 6.º E, que fez das receitas sem açúcar o seu projeto de turma no Dia da Alimentação e trouxe quatro receitas a este livro.
+
+Obrigado também aos alunos do 6.º D, que partilharam muitas receitas para este livro.
 
 *Equipa de Saúde Escolar · UCC Loures*
 
@@ -219,6 +232,8 @@ Um bolo de chocolate escuro e fofo, adoçado com banana.
 
 **Dica:** escolher cacau em pó 100%, e não "chocolate em pó", que costuma ter muito açúcar. Ler sempre o rótulo.
 
+*Também proposto por Martim Lourenço e Daniel Ramires Romão, 6.º D.*
+
 ### Bolo de banana e canela
 
 &#91;image: Ilustração do bolo de banana e canela\]
@@ -249,6 +264,8 @@ Um bolo de forma simples e perfumado, com farinha de espelta e sem lacticínios.
 **Dica:** guardar meia banana cortada ao comprido para pôr por cima antes de ir ao forno. Fica bonito e as crianças adoram.
 
 *Adaptado de uma receita do Intermarché, da consultora nutricional Lillian Barros.*
+
+*Uma versão com maçã picada e aveia foi proposta por Aléxia Carlos, 6.º D.*
 
 ### Bolo de banana com mel, nozes e cacau
 
@@ -357,6 +374,8 @@ Só quatro ingredientes, uma taça e uma frigideira. Ideais para o pequeno-almo�
 
 **Dica:** servir com fruta fresca às rodelas ou iogurte natural. Se não tiver farinha de aveia, basta triturar flocos de aveia na varinha mágica.
 
+*Também proposta por Lucas e Maria Inês Ventura, 6.º D.*
+
 ### Bolinhas energéticas
 
 &#91;image: Ilustração das bolinhas energéticas\]
@@ -408,6 +427,8 @@ Um lanche rápido, sem glúten, sem lactose e adoçado só com maçã. Faz-se tu
 6. Levar ao forno 20 a 25 minutos, até estarem dourados e um palito sair seco.
 
 **Dica:** quanto mais madura e doce a maçã, mais doce fica a massa. Para quem ainda está muito habituado ao açúcar, pode juntar um pouco de mel e ir reduzindo aos poucos.
+
+*Uma versão com banana, em vez de maçã, foi proposta por Margarida Ribeiro, 6.º D.*
 
 ### Ahhh… nada! Bolinhas de banana e coco
 
@@ -557,6 +578,8 @@ Não vai ao forno e adoça-se só com tâmaras e chocolate negro. As crianças a
 **Dica:** o banho-maria fica para um adulto; as crianças misturam e enrolam. Embrulhado em papel vegetal e atado com fio, é uma boa prenda para oferecer.
 
 *Inspirado numa receita publicada no The News.*
+
+*Também proposto por Leonor Silva, 6.º D.*
 
 ### Doce de abóbora, maçã e laranja
 
@@ -741,6 +764,330 @@ Só três ingredientes, sem farinha de trigo: as tâmaras fazem de açúcar.
 
 *Receita da família da Constança e da Benedita Marques.*
 
+### Bolo de chocolate e banana
+
+&#91;image: Ilustração do bolo de chocolate e banana\]
+
+Um bolo de chocolate sem farinha, adoçado com banana, com cobertura de chocolate e iogurte.
+
+**Tempo:** 15 min + 40–45 min de forno · **Forno:** 180 °C · **Doses:** 8 fatias
+
+**Ingredientes**
+
+- 4 bananas maduras
+- 4 ovos
+- 1 chávena de cacau 100%, sem açúcar
+- 2 colheres de sopa de miolo de amêndoa picado
+- 4 colheres de chá de fermento em pó
+- 1 colher de chá de extrato de baunilha
+- Cobertura: 100 g de chocolate negro (70% cacau ou mais) e 125 g de iogurte skyr natural
+
+**Preparação**
+
+1. Aquecer o forno a 180 °C e forrar com papel vegetal uma forma redonda de cerca de 18 cm.
+2. Partir as bananas aos pedaços e triturá-las com os ovos.
+3. Envolver o cacau, a amêndoa, o fermento e a baunilha.
+4. Deitar na forma e levar ao forno 40 a 45 minutos. Deixar arrefecer na forma.
+5. Para a cobertura, derreter o chocolate em banho-maria e misturar com o iogurte.
+6. Desenformar e espalhar a cobertura por cima.
+
+**Dica:** o skyr é um iogurte espesso; também se pode usar iogurte grego natural sem açúcar. Por causa da cobertura, guardar no frigorífico.
+
+*Receita de Gustavo Belém, 6.º D.*
+
+### Docinhos de abacaxi e maçã
+
+&#91;image: Ilustração dos docinhos de abacaxi e maçã\]
+
+Bolinhas de fruta e coco, sem açúcar, boas para festas de anos.
+
+**Tempo:** 40 min + 1 h no frigorífico · **Forno:** não precisa (tacho) · **Doses:** cerca de 20 docinhos
+
+**Ingredientes**
+
+- 1 abacaxi (ananás) bem maduro, descascado
+- 2 maçãs maduras, sem caroço
+- 3 colheres de sopa de coco ralado sem açúcar, e mais para envolver
+
+**Preparação**
+
+1. Triturar o abacaxi e as maçãs no liquidificador.
+2. Levar a lume médio num tacho largo, sempre a mexer, até evaporar o líquido e ficar um creme espesso que se solta do fundo (30 a 40 minutos).
+3. Juntar o coco ralado e deixar arrefecer.
+4. Levar ao frigorífico pelo menos 1 hora.
+5. Fazer bolinhas com as mãos e passá-las por coco ralado.
+
+**Dica:** a parte do tacho fica para um adulto, porque salpica. Se a massa estiver mole para enrolar, juntar mais coco. Guardar no frigorífico e comer em 2 a 3 dias.
+
+*Receita de Maria Lobo, 6.º D.*
+
+### Mousse de iogurte e fruta
+
+&#91;image: Ilustração da mousse de iogurte e fruta\]
+
+Uma sobremesa fresca com três ingredientes, que as crianças fazem sozinhas.
+
+**Tempo:** 10 min + 30 min no frigorífico · **Forno:** não precisa · **Doses:** 2 taças
+
+**Ingredientes**
+
+- 1 banana madura
+- 1 iogurte natural sem açúcar
+- 5 a 6 morangos
+
+**Preparação**
+
+1. Descascar a banana e esmagá-la com um garfo.
+2. Lavar os morangos e cortá-los em pedaços.
+3. Juntar o iogurte à banana e misturar bem.
+4. Juntar os morangos e envolver tudo.
+5. Levar ao frigorífico cerca de 30 minutos e servir fresca.
+
+**Dica:** os morangos podem ser trocados por outra fruta da época, como pera, kiwi ou framboesas. Com iogurte grego, fica mais cremosa.
+
+*Receita de Íris Gouveia, 6.º D.*
+
+### Granola de sementes e canela
+
+&#91;image: Ilustração da granola de sementes e canela\]
+
+Uma granola estaladiça para o pequeno-almoço, com sementes e especiarias.
+
+**Tempo:** 10 min + 30 min de forno · **Forno:** 140–150 °C · **Doses:** cerca de 10 porções
+
+**Ingredientes**
+
+- 2 chávenas de flocos de aveia sem glúten
+- ½ chávena de sementes de girassol
+- ½ chávena de sementes de abóbora
+- ⅓ de chávena de sementes de cânhamo
+- 3 colheres de sopa de óleo de coco derretido
+- 4 a 5 colheres de sopa de mel
+- 1 colher de chá de canela, ½ de curcuma e 1 pitada de pimenta preta
+- Frutos secos e coco em lascas, a gosto
+
+**Preparação**
+
+1. Aquecer o forno a 140–150 °C e forrar um tabuleiro com papel vegetal.
+2. Numa taça grande, misturar o óleo de coco com as especiarias. Juntar a aveia e as sementes e envolver bem.
+3. Juntar o mel, os frutos secos e o coco e misturar.
+4. Espalhar no tabuleiro e levar ao forno 30 minutos, mexendo a meio, até dourar.
+5. Deixar arrefecer no tabuleiro e guardar num frasco fechado.
+
+**Dica:** o mel é açúcar: começar por 3 colheres e ir reduzindo. A pimenta ajuda o corpo a aproveitar a curcuma.
+
+*Receita de Artur Pochtarov, 6.º D.*
+
+### Crumble de maçã e aveia
+
+&#91;image: Ilustração do crumble de maçã e aveia\]
+
+Maçã assada com uma cobertura estaladiça de aveia, nozes, mel e canela.
+
+**Tempo:** 15 min + 20–25 min de forno · **Forno:** 180 °C · **Doses:** 4 porções
+
+**Ingredientes**
+
+- 2 maçãs
+- 60 g de flocos de aveia
+- 20 g de nozes picadas
+- 1 colher de sopa de mel
+- 1 colher de sopa de azeite
+- 1 colher de chá de canela em pó
+- 2 colheres de sopa de água
+
+**Preparação**
+
+1. Aquecer o forno a 180 °C.
+2. Lavar, descascar e cortar as maçãs em pedaços pequenos.
+3. Pôr a maçã num recipiente de ir ao forno, com a água e metade da canela.
+4. Numa taça, misturar a aveia, as nozes, o resto da canela, o mel e o azeite, até parecer migalhas.
+5. Espalhar por cima das maçãs.
+6. Levar ao forno 20 a 25 minutos, até a cobertura dourar e as maçãs ficarem macias. Deixar arrefecer uns minutos.
+
+**Dica:** servir morno, com iogurte natural. Com maçãs bem doces, como a reineta ou a fuji, pode usar menos mel.
+
+*Receita de Lara Rodrigues, 6.º D.*
+
+### Bolo de banana e amêndoa
+
+&#91;image: Ilustração do bolo de banana e amêndoa\]
+
+Um bolo pequeno, sem glúten e sem farinha refinada, adoçado só com banana.
+
+**Tempo:** 10 min + 30–35 min de forno · **Forno:** 180 °C · **Doses:** 8 fatias
+
+**Ingredientes**
+
+- 3 bananas bem maduras
+- 3 ovos
+- 120 g de farinha de amêndoa
+- 40 g de farinha de aveia sem glúten (certificada)
+- 1 colher de chá de fermento sem glúten
+- 1 colher de chá de canela
+- 1 colher de sopa de azeite ou óleo de coco
+- 1 colher de chá de extrato de baunilha e 1 pitada de sal
+- Nozes, amêndoas picadas ou mirtilos (opcional)
+
+**Preparação**
+
+1. Aquecer o forno a 180 °C e forrar uma forma pequena com papel vegetal.
+2. Esmagar muito bem as bananas e juntar os ovos, o azeite e a baunilha.
+3. Juntar as farinhas, a canela, o fermento e o sal e misturar só até ficar homogéneo. Se quiser, juntar as nozes ou os mirtilos.
+4. Levar ao forno 30 a 35 minutos, até o palito sair seco.
+5. Deixar arrefecer antes de cortar.
+
+**Dica:** fica ótimo ao pequeno-almoço ou ao lanche, com iogurte natural e fruta fresca. Não leva açúcar adicionado, mas tem os açúcares naturais da banana.
+
+*Receita de Gabriela, 6.º D.*
+
+### Tarte de maçã com canela
+
+&#91;image: Ilustração da tarte de maçã com canela\]
+
+Só três ingredientes: a maçã assada faz o resto.
+
+**Tempo:** 15 min + 30 min de forno · **Forno:** 180 °C · **Doses:** 8 fatias
+
+**Ingredientes**
+
+- 1 base de massa folhada
+- 5 maçãs médias
+- Canela em pó q.b.
+
+**Preparação**
+
+1. Aquecer o forno a 180 °C.
+2. Forrar uma tarteira com a massa folhada e picar o fundo com um garfo.
+3. Descascar as maçãs e cortá-las em meias-luas finas.
+4. Dispor as maçãs sobre a massa, umas por cima das outras, e polvilhar com canela.
+5. Levar ao forno cerca de 30 minutos, até a massa dourar e as maçãs ficarem macias.
+
+**Dica:** ler o rótulo da massa folhada e escolher uma sem açúcar, de preferência feita com manteiga e não com óleo de palma. Maçãs reineta ou fuji são as mais doces.
+
+*Receita de Eduardo Barroso, 6.º D.*
+
+### Bolo de espinafres
+
+&#91;image: Ilustração do bolo de espinafres\]
+
+Um bolo verde e fofo: os espinafres não se sentem, mas dão a cor.
+
+**Tempo:** 10 min + 30 min de forno · **Forno:** 200 °C · **Doses:** 10 fatias
+
+**Ingredientes**
+
+- 4 ovos
+- 100 g de espinafres crus
+- 80 g de azeite
+- 100 g de mel
+- 200 g de farinha
+- 1 colher de chá de fermento em pó
+- Raspa de 1 limão
+
+**Preparação**
+
+1. Aquecer o forno a 200 °C e untar uma forma.
+2. Triturar os ovos, os espinafres, o azeite e o mel.
+3. Juntar a farinha e o fermento e envolver.
+4. Por fim, envolver a raspa de limão.
+5. Levar ao forno cerca de 30 minutos e fazer o teste do palito.
+
+**Dica:** este bolo leva mais mel do que a maioria das receitas do livro, por isso é para ocasiões especiais. As crianças costumam adorar a cor verde.
+
+*Receita da professora Ana Galhardas.*
+
+### Cheesecake de limão em copos
+
+&#91;image: Ilustração do cheesecake de limão em copos\]
+
+Uma sobremesa fresca em copos, sem forno.
+
+**Tempo:** 15 min + 30–60 min no frigorífico · **Forno:** não precisa · **Doses:** 4 copos
+
+**Ingredientes**
+
+- 4 a 6 bolachas sem açúcar, trituradas
+- 1 colher de sopa de manteiga derretida e 1 pitada de canela
+- 200 g de queijo creme
+- 3 colheres de sopa de iogurte grego natural
+- 2 colheres de sopa de xarope de agave
+- Raspa e 1 colher de sopa de sumo de 1 limão
+- 1 colher de chá de extrato de baunilha
+- Mirtilos ou hortelã para decorar (opcional)
+
+**Preparação**
+
+1. Misturar as bolachas com a manteiga e a canela. Distribuir pelo fundo dos copos e calcar um pouco.
+2. Bater o queijo creme com o iogurte, o agave, a baunilha, a raspa e o sumo de limão até ficar um creme liso.
+3. Pôr o creme por cima da base e alisar.
+4. Levar ao frigorífico 30 a 60 minutos e decorar antes de servir.
+
+**Dica:** se não encontrar bolachas sem açúcar, substitua por 60 g de flocos de aveia triturados com 4 tâmaras demolhadas e a manteiga. Tostar antes a aveia 3 a 4 minutos numa frigideira sem gordura: fica mais estaladiça.
+
+*Receita de Miguel Ramos, 6.º D.*
+
+### Panquecas de morango e aveia
+
+&#91;image: Ilustração das panquecas de morango e aveia\]
+
+Panquecas cor-de-rosa, adoçadas com morangos.
+
+**Tempo:** 15 min · **Forno:** não precisa · **Doses:** 4 a 5 panquecas pequenas
+
+**Ingredientes**
+
+- 5 a 6 morangos
+- 1 ovo
+- 4 colheres de sopa de flocos de aveia
+- 3 colheres de sopa de leite
+- Canela (opcional)
+- Um fio de azeite ou óleo de coco para a frigideira
+
+**Preparação**
+
+1. Triturar ou esmagar os morangos.
+2. Juntar o ovo e o leite.
+3. Juntar a aveia e mexer bem. Juntar canela, se quiser.
+4. Aquecer uma frigideira em lume médio, com um fio de azeite.
+5. Deitar pequenas porções de massa e cozinhar dos dois lados até ficarem douradas.
+
+**Dica:** fora da época dos morangos, usar morangos congelados (descongelados) ou meia banana madura. O leite pode ser trocado por bebida vegetal sem açúcar.
+
+*Receita de Madalena Martins, 6.º D.*
+
+### Bolo de cenoura, maçã e aveia
+
+&#91;image: Ilustração do bolo de cenoura, maçã e aveia\]
+
+Um bolo húmido feito na Bimby, adoçado com fruta.
+
+**Tempo:** 10 min + 35–45 min de forno · **Forno:** 180 °C · **Doses:** 10 fatias
+
+**Ingredientes**
+
+- 160 g de cenoura
+- 1 maçã média ou grande
+- 3 ovos
+- 50 ml de azeite ou óleo de coco
+- 150 g de farinha de aveia
+- 50 g de tâmaras sem caroço ou uvas-passas
+- 1 colher de chá de canela
+- 1 colher de sopa rasa de fermento
+
+**Preparação**
+
+1. Aquecer o forno a 180 °C e untar uma forma de cerca de 20 cm, ou forrá-la com papel vegetal.
+2. Pôr no copo a cenoura aos pedaços, a maçã sem caroço e as tâmaras. Triturar 10 seg./vel. 7. Baixar com a espátula e, se for preciso, repetir 5 seg./vel. 7.
+3. Juntar os ovos e o azeite e misturar 30 seg./vel. 4.
+4. Juntar a farinha de aveia e a canela e misturar 20 seg./vel. 4.
+5. Juntar o fermento e envolver 10 seg./vel. 3. Acabar com a espátula, se for preciso.
+6. Levar ao forno 35 a 45 minutos. O palito deve sair sem massa crua, embora o bolo fique húmido. Deixar arrefecer um pouco antes de desenformar.
+
+**Dica:** sem Bimby, triturar a cenoura, a maçã e as tâmaras no processador, juntar os ovos e o azeite e, numa taça, envolver a farinha, a canela e, no fim, o fermento.
+
+*Receita da professora Elisa Gouveia.*
+
 ## Dicas para habituar o paladar
 
 1. Reduzir aos poucos: o paladar adapta-se em poucas semanas.
@@ -802,6 +1149,17 @@ São das alergias mais frequentes e podem ser graves. Nas receitas em que são d
 | Bolo de cenoura e chocolate | Aveia\* (trigo na versão com banana) | — | Sim | Opcional |
 | Bolo de caneca de cenoura e alfarroba | Aveia\* | Sim (iogurte) | Sim | — |
 | Bolachas de amêndoa | — | — | — | Sim |
+| Bolo de chocolate e banana | — | Sim (iogurte) | Sim | Sim (amêndoa) |
+| Docinhos de abacaxi e maçã | — | — | — | — |
+| Mousse de iogurte e fruta | — | Sim | — | — |
+| Granola de sementes e canela | Aveia\* | — | — | Opcional |
+| Crumble de maçã e aveia | Aveia\* | — | — | Sim (nozes) |
+| Bolo de banana e amêndoa | Aveia\* | — | Sim | Sim (amêndoa) |
+| Tarte de maçã com canela | Sim (massa) | Ver rótulo | — | — |
+| Bolo de espinafres | Sim | — | Sim | — |
+| Cheesecake de limão em copos | Sim (bolachas) | Sim | — | — |
+| Panquecas de morango e aveia | Aveia\* | Sim (leite) | Sim | — |
+| Bolo de cenoura, maçã e aveia | Aveia\* | — | Sim | — |
 
 \* Sem glúten apenas se a aveia for certificada "sem glúten".
 

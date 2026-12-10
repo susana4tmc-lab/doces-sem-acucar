@@ -9,8 +9,8 @@ src = re.sub(r"&#91;image:[^\n]*\n", "", src)
 IMG = [
     ("Bolo mole", "bolo-mole", "#3E9C9A"), ("Brownie", "brownie", "#E2703A"),
     ("Bolo de banana e canela", "bolo-banana", "#D9483B"), ("Bolo de banana com mel", "bolo-nozes", "#7A8B3C"),
-    ("Mousse", "mousse", "#2F5D7C"), ("Frutos secos", "afogados", "#B4527F"),
-    ("Panquecas", "panquecas", "#6C4F8C"), ("Bolinhas", "bolinhas", "#2E7D5B"),
+    ("Mousse de chocolate", "mousse", "#2F5D7C"), ("Frutos secos", "afogados", "#B4527F"),
+    ("Panquecas de banana", "panquecas", "#6C4F8C"), ("Bolinhas", "bolinhas", "#2E7D5B"),
     ("Muffins", "muffins", "#4F9FC4"), ("Ahhh", "nada", "#8C5A3C"),
     ("Tiramisu", "tiramisu", "#6B4A3A"), ("Bolo de chocolate e feijão", "feijao", "#556B2F"),
     ("Bolo Red Velvet", "redvelvet", "#C24A6A"),
@@ -18,9 +18,20 @@ IMG = [
     ("Doce de abóbora", "abobora", "#C8642A"),
     ("Pizza doce", "pizza", "#3E7CB1"),
     ("Minipizza", "minipizza", "#7B5EA7"),
-    ("Bolo de cenoura", "cenoura", "#4E8B3A"),
+    ("Bolo de cenoura e chocolate", "cenoura", "#4E8B3A"),
     ("Bolo de caneca", "caneca", "#C9667A"),
     ("Bolachas de amêndoa", "bolachas", "#2C4A7A"),
+    ("Bolo de chocolate e banana", "chocolate6d", "#8E3B46"),
+    ("Docinhos de abacaxi", "docinhos", "#2E8B57"),
+    ("Mousse de iogurte", "mousseiogurte", "#E07A9A"),
+    ("Granola", "granola", "#6B8E23"),
+    ("Crumble", "crumble", "#A0522D"),
+    ("Bolo de banana e amêndoa", "bananaamendoa", "#3A7CA5"),
+    ("Tarte de maçã", "tartemaca", "#B5473A"),
+    ("Bolo de espinafres", "espinafres", "#5B6ABF"),
+    ("Cheesecake", "cheesecake", "#2A9D8F"),
+    ("Panquecas de morango", "panquecasmorango", "#4A6FA5"),
+    ("Bolo de cenoura, maçã", "cenouramaca", "#8E6C8A"),
 ]
 
 

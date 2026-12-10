@@ -1,5 +1,7 @@
 """Monta o livro 'Doces sem açúcar' em PDF (A5? não: A4) a partir do markdown exportado."""
-import re, sys, html
+import re, sys, html, os
+FORCE_LONG = set(filter(None, os.environ.get('LONG', '').split('|')))
+FORCE_XLONG = set(filter(None, os.environ.get('XLONG', '').split('|')))
 import markdown
 from weasyprint import HTML
 
@@ -13,9 +15,9 @@ IMAGES = {
     "Brownie": ("brownie-retro.png", "#E2703A"),
     "Bolo de banana e canela": ("bolo-banana-retro.png", "#D9483B"),
     "Bolo de banana com mel": ("bolo-nozes-retro.png", "#7A8B3C"),
-    "Mousse": ("mousse-retro.png", "#2F5D7C"),
+    "Mousse de chocolate": ("mousse-retro.png", "#2F5D7C"),
     "Frutos secos": ("afogados-retro.png", "#B4527F"),
-    "Panquecas": ("panquecas-retro.png", "#6C4F8C"),
+    "Panquecas de banana": ("panquecas-retro.png", "#6C4F8C"),
     "Bolinhas": ("bolinhas-retro.png", "#2E7D5B"),
     "Muffins": ("muffins-retro.png", "#4F9FC4"),
     "Ahhh": ("nada-retro.png", "#8C5A3C"),
@@ -26,9 +28,20 @@ IMAGES = {
     "Doce de abóbora": ("abobora-retro.png", "#C8642A"),
     "Pizza doce": ("pizza-retro.png", "#3E7CB1"),
     "Minipizza": ("minipizza-retro.png", "#7B5EA7"),
-    "Bolo de cenoura": ("cenoura-retro.png", "#4E8B3A"),
+    "Bolo de cenoura e chocolate": ("cenoura-retro.png", "#4E8B3A"),
     "Bolo de caneca": ("caneca-retro.png", "#C9667A"),
     "Bolachas de amêndoa": ("bolachas-retro.png", "#2C4A7A"),
+    "Bolo de chocolate e banana": ("chocolate6d-retro.png", "#8E3B46"),
+    "Docinhos de abacaxi": ("docinhos-retro.png", "#2E8B57"),
+    "Mousse de iogurte": ("mousseiogurte-retro.png", "#E07A9A"),
+    "Granola": ("granola-retro.png", "#6B8E23"),
+    "Crumble": ("crumble-retro.png", "#A0522D"),
+    "Bolo de banana e amêndoa": ("bananaamendoa-retro.png", "#3A7CA5"),
+    "Tarte de maçã": ("tartemaca-retro.png", "#B5473A"),
+    "Bolo de espinafres": ("espinafres-retro.png", "#5B6ABF"),
+    "Cheesecake": ("cheesecake-retro.png", "#2A9D8F"),
+    "Panquecas de morango": ("panquecasmorango-retro.png", "#4A6FA5"),
+    "Bolo de cenoura, maçã": ("cenouramaca-retro.png", "#8E6C8A"),
 }
 
 
@@ -95,6 +108,10 @@ def recipe_page(title, body):
     longcls = " long" if ingr.count("\n- ") + 1 > 9 or len(body) > 1400 else ""
     if len(body) > 1600:
         longcls += " xlong"
+    if title in FORCE_LONG and "long" not in longcls:
+        longcls += " long"
+    if title in FORCE_XLONG:
+        longcls = " long xlong"
     return f'''<section class="recipe{longcls}" id="{sid}" style="--accent:{color}">
   <h3 class="rtitle">{html.escape(title)}</h3>
   {f'<img class="hero" src="file://{S}/{img}">' if img else ''}
@@ -125,9 +142,17 @@ for title, body in sections:
         pages.append(section_page(title, body, cls))
 
 # índice com números de página
-toc_html = "".join(
-    f'<li class="lvl{lvl}"><a href="#{sid}">{html.escape(t)}</a></li>' for t, sid, lvl in toc
-)
+toc_parts, sub = [], []
+for t, sid, lvl in toc + [("", "", 0)]:
+    if lvl == 1:
+        sub.append(f'<li class="lvl1"><a href="#{sid}">{html.escape(t)}</a></li>')
+        continue
+    if sub:
+        toc_parts.append('<li class="subwrap"><ul class="sub">' + "".join(sub) + '</ul></li>')
+        sub = []
+    if t:
+        toc_parts.append(f'<li class="lvl0"><a href="#{sid}">{html.escape(t)}</a></li>')
+toc_html = "".join(toc_parts)
 
 CSS = f'''
 @font-face {{ font-family: "Pacifico"; src: url(file:///root/.fonts/pacifico-latin-400-normal.woff); }}
@@ -156,7 +181,7 @@ li {{ margin-bottom: 1.2mm; }}
 table {{ width: 100%; border-collapse: separate; border-spacing: 0; margin: 2mm 0 5mm; font-size: 9.5pt;
   border: 2px solid #3B2414; border-radius: 6px; overflow: hidden; }}
 th {{ background: #3E9C9A; color: #fff; font-family: Fredoka; font-weight: 600; text-align: left; padding: 2mm 3mm; }}
-td {{ padding: 1.2mm 3mm; border-top: 1px solid #E8D9BF; vertical-align: top; }}
+td {{ padding: 0.9mm 3mm; border-top: 1px solid #E8D9BF; vertical-align: top; }}
 tr {{ break-inside: avoid; }}
 .pb {{ break-before: page; }}
 tr:nth-child(even) td {{ background: #FBF1DF; }}
@@ -166,6 +191,8 @@ tr:nth-child(even) td {{ background: #FBF1DF; }}
 .toc li.lvl1 {{ margin-left: 9mm; font-size: 11.5pt; margin-bottom: 1.6mm; }}
 .toc li.lvl1::before {{ content: "● "; color: #E2703A; font-size: 8pt; }}
 .toc a {{ color: #3B2414; text-decoration: none; }}
+.toc ul.sub {{ columns: 2; column-gap: 8mm; margin: 0 0 3mm; padding: 0; font-size: 10.5pt; }}
+.toc ul.sub li.lvl1 {{ margin-left: 0; font-size: 10.5pt; break-inside: avoid; }}
 .toc a::after {{ content: leader(". ") target-counter(attr(href), page); color: #B07A44; }}
 .intro p {{ font-size: 11.5pt; }}
 .divider {{ page: divider; height: 255mm; display: flex; align-items: center; justify-content: center; }}
@@ -217,8 +244,11 @@ li { margin-bottom: 0.8mm; }
 table { font-size: 7.4pt; }
 th, td { padding: 1.3mm 2mm; }
 .toc ul { font-size: 10pt; }
-.toc li { margin-bottom: 1.5mm; }
+.toc li { margin-bottom: 0.8mm; }
 .toc li.lvl1 { font-size: 9pt; margin-left: 6mm; margin-bottom: 1mm; }
+.toc ul.sub { columns: 1; font-size: 8.6pt; margin-bottom: 1.5mm; }
+.toc ul.sub li.lvl1 { font-size: 8.2pt; margin-left: 5mm; margin-bottom: 0; line-height: 1.3; }
+.toc h2 { margin-bottom: 2mm; }
 .intro p { font-size: 9.2pt; }
 .divider { height: 175mm; }
 .dv { width: 100mm; padding: 11mm 9mm; border-width: 4px; }
