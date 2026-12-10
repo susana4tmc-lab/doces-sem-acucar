@@ -59,8 +59,9 @@ VOCAB = [
     ("café", [r"caf[eé]"]),
     ("psílio", [r"ps[ií]lio"]),
     ("hortelã", [r"hortel[aã]"]),
+    ("baunilha", [r"baunilha"]),
     # básicos de despensa (não contam para a pesquisa)
-    ("_basico", [r"[aá]gua", r"\bsal\b", r"fermento", r"bicarbonato", r"canela", r"baunilha", r"curcuma", r"pimenta"]),
+    ("_basico", [r"[aá]gua", r"\bsal\b", r"fermento", r"bicarbonato", r"canela", r"curcuma", r"pimenta"]),
 ]
 
 # um ingrediente pedido pela receita fica resolvido com qualquer um destes

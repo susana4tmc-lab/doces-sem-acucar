@@ -403,7 +403,7 @@ function home() {
       </div>
       <div class="chips" id="chips" aria-label="Ingredientes"></div>
       <button type="button" class="more" id="more"></button>
-      <small class="note">Contamos que tem água, sal, fermento, canela e baunilha. O leite e a bebida vegetal trocam-se, tal como o azeite e o óleo de coco.</small>
+      <small class="note">Contamos que tem água, sal, fermento e canela. O leite e a bebida vegetal trocam-se, tal como o azeite e o óleo de coco.</small>
     </div>
     <div class="sechead"><h2 id="h-rec">Receitas</h2><span id="count"></span></div>
     <div class="filters" role="group" aria-label="Filtrar receitas">
