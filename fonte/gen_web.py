@@ -111,6 +111,20 @@ for r in recipes:
             for x in ING.SATISFY.get(k, []):
                 _freq.setdefault(x, 0)
 PANTRY = [k for k, _ in sorted(_freq.items(), key=lambda kv: (-kv[1], kv[0]))]
+# Na versão online, os alunos aparecem só com o primeiro nome (até haver autorização dos encarregados de educação).
+ONLINE_NAMES = {
+    "Gustavo Belém": "Gustavo", "Maria Lobo": "Maria", "Íris Gouveia": "Íris", "Artur Pochtarov": "Artur",
+    "Lara Rodrigues": "Lara", "Eduardo Barroso": "Eduardo", "Miguel Ramos": "Miguel", "Madalena Martins": "Madalena",
+    "Maria Inês Ventura": "Maria Inês", "Martim Lourenço": "Martim", "Daniel Ramires Romão": "Daniel",
+    "Margarida Ribeiro": "Margarida", "Aléxia Carlos": "Aléxia", "Leonor Silva": "Leonor", "Francisco Freitas": "Francisco",
+    "Constança e da Benedita Marques": "Constança e da Benedita",
+}
+def _short(t):
+    for full, first in ONLINE_NAMES.items():
+        t = t.replace(full, first)
+    return t
+for r in recipes:
+    r["credit"], r["tip"] = _short(r["credit"]), _short(r["tip"])
 DATA = json.dumps({"recipes": recipes, "chapters": chapters, "pantry": PANTRY, "sat": ING.SATISFY}, ensure_ascii=False)
 
 page = r'''<!doctype html>
