@@ -309,6 +309,9 @@ section.block { padding-block: 26px 8px; }
   font-family: var(--label); font-weight: 600; text-decoration: none; box-shadow: 0 4px 0 var(--ink); }
 .cta:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
 .sharelink { flex-basis: 100%; font-family: var(--label); font-weight: 500; color: var(--ct); }
+.credits { padding-block: 0 36px; text-align: center; color: var(--ink-soft); font-size: .86rem; line-height: 1.5; }
+.credits p { margin: 0 auto 12px; max-width: 60ch; }
+.credits b { font-family: var(--label); font-weight: 600; color: var(--ink); }
 .foot { text-align: center; padding-block: 0 34px; color: var(--ink-soft); font-size: .85rem; font-family: var(--label); }
 @media (prefers-reduced-motion: reduce) { .rcard { transition: none; } .rcard:hover { transform: none; } }
 </style>
@@ -435,7 +438,13 @@ function home() {
     <div class="sechead"><h2 id="h-ler">Para saber mais</h2></div>
     <div class="reads">${DATA.chapters.map(c => `<a href="#${c.id}">${esc(c.title)}</a>`).join("")}</div>
   </section>
-  <section class="partners wrap"><img src="img/contracapa.jpg" alt="Obrigado! Um livro feito em parceria: Agrupamento de Escolas João Villaret, Associação de Pais e UCC Loures."></section>`;
+  <section class="partners wrap"><img src="img/contracapa.jpg" alt="Obrigado! Um livro feito em parceria: Agrupamento de Escolas João Villaret, Associação de Pais e UCC Loures."></section>
+  <footer class="credits wrap">
+    <p><b>Ideia, conceção e desenvolvimento do livro e da aplicação:</b><br>
+    Enf.ª Susana Ferreira, Enfermeira Especialista em Enfermagem Comunitária, na área de Enfermagem de Saúde Familiar | Saúde Escolar – UCC Loures, ULS Loures-Odivelas</p>
+    <p><b>Colaboração na recolha das receitas das turmas participantes (2026/2027):</b><br>
+    Professoras Ana Galhardas e Elisa Gouveia – Agrupamento de Escolas João Villaret</p>
+  </footer>`;
   app.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => {
     filter = b.dataset.f; document.getElementById("ghint").hidden = filter !== "gluten"; renderGrid(); }));
   const q = document.getElementById("q");
