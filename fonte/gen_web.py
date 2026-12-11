@@ -34,6 +34,8 @@ IMG = [
     ("Cheesecake", "cheesecake", "#2A9D8F"),
     ("Panquecas de morango", "panquecasmorango", "#4A6FA5"),
     ("Bolo de cenoura, maçã", "cenouramaca", "#8E6C8A"),
+    ("Pudim de aveia", "pudim", "#7A9E7E"),
+    ("Bolo de brigadeiro", "brigadeiro", "#C95B4A"),
 ]
 
 
@@ -113,11 +115,7 @@ for r in recipes:
 PANTRY = [k for k, _ in sorted(_freq.items(), key=lambda kv: (-kv[1], kv[0]))]
 # Na versão online, os alunos aparecem só com o primeiro nome (até haver autorização dos encarregados de educação).
 ONLINE_NAMES = {
-    "Gustavo Belém": "Gustavo", "Maria Lobo": "Maria", "Íris Gouveia": "Íris", "Artur Pochtarov": "Artur",
-    "Lara Rodrigues": "Lara", "Eduardo Barroso": "Eduardo", "Miguel Ramos": "Miguel", "Madalena Martins": "Madalena",
-    "Maria Inês Ventura": "Maria Inês", "Martim Lourenço": "Martim", "Daniel Ramires Romão": "Daniel",
-    "Margarida Ribeiro": "Margarida", "Aléxia Carlos": "Aléxia", "Leonor Silva": "Leonor", "Francisco Freitas": "Francisco",
-    "Constança e da Benedita Marques": "Constança e da Benedita",
+    # 6.º D: os encarregados de educação já autorizaram os nomes completos (11/12/2026).
 }
 def _short(t):
     for full, first in ONLINE_NAMES.items():
@@ -230,6 +228,7 @@ section.block { padding-block: 26px 8px; }
 .res.miss { background: var(--chip); color: var(--ink); border: 1.5px solid var(--line); }
 .grouphead { grid-column: 1 / -1; font-family: var(--label); font-weight: 600; font-size: 1rem; margin: 6px 0 -4px; color: var(--ink); }
 
+.adj { color: var(--cherry); font-size: .92em; }
 /* cartões */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .rcard { display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: inherit; background: var(--card); border: 3px solid var(--ink);
@@ -529,6 +528,7 @@ window.addEventListener("hashchange", route);
 route();
 </script>
 '''.replace("__DATA__", DATA)
+page = re.sub(r"\((ajustado: [^)]*)\)", r"<em class='adj'>(\1)<\/em>", page)
 open(out, "w", encoding="utf-8").write(page)
 print(len(recipes), "receitas;", len(chapters), "capítulos;", sum(1 for r in recipes if r["allerg"]), "com alergénios")
 for r in recipes:

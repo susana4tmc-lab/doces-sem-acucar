@@ -42,6 +42,8 @@ IMAGES = {
     "Cheesecake": ("cheesecake-retro.png", "#2A9D8F"),
     "Panquecas de morango": ("panquecasmorango-retro.png", "#4A6FA5"),
     "Bolo de cenoura, maçã": ("cenouramaca-retro.png", "#8E6C8A"),
+    "Pudim de aveia": ("pudim-retro.png", "#7A9E7E"),
+    "Bolo de brigadeiro": ("brigadeiro-retro.png", "#C95B4A"),
 }
 
 
@@ -206,6 +208,7 @@ tr:nth-child(even) td {{ background: #FBF1DF; }}
 .long .hero {{ width: 92mm; }}
 .xlong .hero {{ width: 74mm; }}
 .tip, .cols {{ break-inside: avoid; }}
+.adj {{ color: #B0412E; font-size: .92em; }}
 #agradecimentos {{ break-before: auto; margin-top: 12mm; }}
 .desc p {{ font-size: 11pt; font-style: italic; margin-bottom: 3mm; }}
 .meta {{ margin-bottom: 5mm; }}
@@ -299,5 +302,6 @@ doc = f'''<!doctype html><html lang="pt"><head><meta charset="utf-8"><title>Doce
 <div class="cover back"><img src="file://{S}/contracapa.png"></div>
 </body></html>'''
 open(S + "/livro.html", "w", encoding="utf-8").write(doc)
+doc = re.sub(r"\((ajustado: [^)]*)\)", r'<em class="adj">(\1)</em>', doc)
 HTML(string=doc, base_url=S).write_pdf(out)
 print("ok")

@@ -42,6 +42,8 @@ Oct 20, 2026 · @Susana
    - Cheesecake de limão em copos
    - Panquecas de morango e aveia
    - Bolo de cenoura, maçã e aveia
+   - Pudim de aveia
+   - Bolo de brigadeiro
 6. Dicas para habituar o paladar
 7. Alergias e intolerâncias
 
@@ -64,6 +66,8 @@ Obrigado também aos alunos, à Associação de Pais e a todos os que partilhara
 Um obrigado especial à turma do 6.º E, que fez das receitas sem açúcar o seu projeto de turma no Dia da Alimentação e trouxe quatro receitas a este livro.
 
 Obrigado também aos alunos do 6.º D, que partilharam muitas receitas para este livro.
+
+Obrigado também aos alunos do 6.º I, que juntaram as suas receitas às dos colegas.
 
 *Equipa de Saúde Escolar · UCC Loures*
 
@@ -382,7 +386,7 @@ Só quatro ingredientes, uma taça e uma frigideira. Ideais para o pequeno-almo�
 
 **Dica:** servir com fruta fresca às rodelas ou iogurte natural. Se não tiver farinha de aveia, basta triturar flocos de aveia na varinha mágica.
 
-*Também proposta por Lucas e Maria Inês Ventura, 6.º D.*
+*Também proposta por Lucas e Maria Inês Ventura, 6.º D, e pelo 6.º I (grupo E).*
 
 ### Bolinhas energéticas
 
@@ -437,6 +441,8 @@ Um lanche rápido, sem glúten, sem lactose e adoçado só com maçã. Faz-se tu
 **Dica:** quanto mais madura e doce a maçã, mais doce fica a massa. Para quem ainda está muito habituado ao açúcar, pode juntar um pouco de mel e ir reduzindo aos poucos.
 
 *Uma versão com banana, em vez de maçã, foi proposta por Margarida Ribeiro, 6.º D.*
+
+*Uma versão com iogurte e mel, sem fruta, foi proposta pelo 6.º I (grupo D).*
 
 ### Ahhh… nada! Bolinhas de banana e coco
 
@@ -541,7 +547,7 @@ O clássico americano, sem corantes nem açúcar: o vermelho vem da beterraba e 
 - 300 g de farinha de espelta
 - 1 colher de sopa de cacau cru
 - 1 colher de sopa de fermento em pó
-- Recheio: 200 ml de natas frescas, 1 colher de sopa de mel claro e baunilha
+- Recheio: 200 ml de natas frescas, 1 colher de sopa de mel claro e baunilha (ajustado: no original, xilitol)
 
 **Preparação**
 
@@ -587,7 +593,7 @@ Não vai ao forno e adoça-se só com tâmaras e chocolate negro. As crianças a
 
 *Inspirado numa receita publicada no The News.*
 
-*Também proposto por Leonor Silva, 6.º D.*
+*Também proposto por Leonor Silva, 6.º D, e pelo 6.º I (grupo C).*
 
 ### Doce de abóbora, maçã e laranja
 
@@ -1096,6 +1102,71 @@ Um bolo húmido feito na Bimby, adoçado com fruta.
 
 *Receita da professora Elisa Gouveia.*
 
+### Pudim de aveia
+
+&#91;image: Ilustração do pudim de aveia\]
+
+Um pudim de forno feito no liquidificador, adoçado com um pouco de mel.
+
+**Tempo:** 10 min + 35 min de forno · **Forno:** 180 °C, em banho-maria · **Doses:** 8 fatias
+
+**Ingredientes**
+
+- 1 chávena de flocos de aveia
+- 2 chávenas de bebida vegetal sem açúcar
+- 3 ovos
+- ¼ de chávena de mel
+- 1 colher de sopa de manteiga
+- ¼ de colher de chá de sal
+- 1 colher de chá de noz-moscada ralada
+- Raspa de limão ou de laranja
+- Canela em pó, para a forma
+
+**Preparação**
+
+1. Aquecer o forno a 180 °C. Untar uma forma de pudim de 1 litro e polvilhar com canela.
+2. No liquidificador, bater a aveia, a bebida vegetal, os ovos, o mel, a manteiga, a noz-moscada e o sal até ficar homogéneo.
+3. Deitar na forma e polvilhar com a raspa de limão ou de laranja.
+4. Levar ao forno em banho-maria cerca de 35 minutos, até o palito sair limpo.
+5. Deixar arrefecer antes de desenformar.
+
+**Dica:** a noz-moscada tem um sabor forte: para os mais novos, meia colher de chá chega. Fica bem com fruta fresca.
+
+*Receita do 6.º I (grupo A).*
+
+### Bolo de brigadeiro
+
+&#91;image: Ilustração do bolo de brigadeiro\]
+
+Um bolo de chocolate escuro, com cobertura cremosa de cacau, natas e abacate.
+
+**Tempo:** 20 min + 30–35 min de forno · **Forno:** 180 °C · **Doses:** 12 fatias
+
+**Ingredientes**
+
+- 5 ovos
+- 1 chávena de tâmaras sem caroço, demolhadas (ajustado: no original, 2 colheres de tâmara)
+- 1 chávena de óleo de coco derretido
+- 1 chávena de água quente
+- 100 g de cacau 100%, sem açúcar
+- 2½ chávenas de farinha de trigo
+- 1 colher de chá de fermento
+- Cobertura: 300 ml de natas, 50 g de cacau 100% e 1 abacate maduro esmagado
+- Chocolate negro (70% cacau ou mais) ralado, para decorar (ajustado: no original, chocolate granulado)
+
+**Preparação**
+
+1. Aquecer o forno a 180 °C. Untar e enfarinhar uma forma.
+2. Triturar os ovos com as tâmaras até obter um creme fofo e claro.
+3. Juntar o óleo de coco e a água quente e envolver bem.
+4. Acrescentar a farinha e o cacau e, por fim, o fermento.
+5. Deitar na forma e levar ao forno 30 a 35 minutos. Deixar arrefecer.
+6. Para a cobertura, bater as natas bem frias, juntar o cacau e o abacate e misturar até ficar cremoso. Espalhar no bolo frio e decorar com chocolate ralado.
+
+**Dica:** os ajustes estão assinalados nos ingredientes: com só 2 colheres de tâmara o bolo ficava amargo, e o chocolate granulado tem açúcar. O abacate não se sente na cobertura. Guardar no frigorífico.
+
+*Adaptado da receita do 6.º I (grupo B).*
+
 ## Dicas para habituar o paladar
 
 1. Reduzir aos poucos: o paladar adapta-se em poucas semanas.
@@ -1168,6 +1239,8 @@ São das alergias mais frequentes e podem ser graves. Nas receitas em que são d
 | Cheesecake de limão em copos | Sim (bolachas) | Sim | — | — |
 | Panquecas de morango e aveia | Aveia\* | Sim (leite) | Sim | — |
 | Bolo de cenoura, maçã e aveia | Aveia\* | — | Sim | — |
+| Pudim de aveia | Aveia\* | Sim (manteiga) | Sim | — |
+| Bolo de brigadeiro | Sim | Sim (natas) | Sim | — |
 
 \* Sem glúten apenas se a aveia for certificada "sem glúten".
 

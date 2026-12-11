@@ -60,6 +60,7 @@ VOCAB = [
     ("psílio", [r"ps[ií]lio"]),
     ("hortelã", [r"hortel[aã]"]),
     ("baunilha", [r"baunilha"]),
+    ("noz-moscada", [r"noz-moscada"]),
     # básicos de despensa (não contam para a pesquisa)
     ("_basico", [r"[aá]gua", r"\bsal\b", r"fermento", r"bicarbonato", r"canela", r"curcuma", r"pimenta"]),
 ]
