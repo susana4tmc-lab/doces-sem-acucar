@@ -255,6 +255,7 @@ th, td { padding: 1.3mm 2mm; }
 .dv h2 { font-size: 38pt; }
 .dvsmall, .dvsub { font-size: 9pt; }
 section.recipe { break-before: left; }
+#agradecimentos { break-before: page; margin-top: 0; }
 .recipe .rtitle { font-size: 20pt; margin: 6mm 0 5mm; text-align: center; }
 .hero, .long .hero { width: 126mm; margin-bottom: 6mm; }
 .desc p { font-size: 10pt; margin-bottom: 4mm; text-align: center; }
