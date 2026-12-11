@@ -67,6 +67,14 @@ Obrigado também aos alunos do 6.º D, que partilharam muitas receitas para este
 
 *Equipa de Saúde Escolar · UCC Loures*
 
+**Ideia, conceção e desenvolvimento do livro e da aplicação:**
+
+Enf.ª Susana Ferreira, Enfermeira Especialista em Enfermagem Comunitária, na área de Enfermagem de Saúde Familiar | Saúde Escolar – UCC Loures, ULS Loures-Odivelas
+
+**Colaboração na recolha das receitas das turmas participantes (2026/2027):**
+
+Professoras Ana Galhardas e Elisa Gouveia – Agrupamento de Escolas João Villaret
+
 ## Porquê menos açúcar?
 
 O açúcar não é um problema só para quem quer perder peso. O excesso afeta a saúde de toda a família, crianças incluídas.
