@@ -44,6 +44,7 @@ IMAGES = {
     "Bolo de cenoura, maçã": ("cenouramaca-retro.png", "#8E6C8A"),
     "Pudim de aveia": ("pudim-retro.png", "#7A9E7E"),
     "Bolo de brigadeiro": ("brigadeiro-retro.png", "#C95B4A"),
+    "Panquecas de aveia": ("mateus-retro.png", "#3E7A8C"),
 }
 
 

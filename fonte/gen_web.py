@@ -36,6 +36,7 @@ IMG = [
     ("Bolo de cenoura, maçã", "cenouramaca", "#8E6C8A"),
     ("Pudim de aveia", "pudim", "#7A9E7E"),
     ("Bolo de brigadeiro", "brigadeiro", "#C95B4A"),
+    ("Panquecas de aveia", "mateus", "#3E7A8C"),
 ]
 
 
@@ -115,6 +116,7 @@ for r in recipes:
 PANTRY = [k for k, _ in sorted(_freq.items(), key=lambda kv: (-kv[1], kv[0]))]
 # Na versão online, os alunos aparecem só com o primeiro nome (até haver autorização dos encarregados de educação).
 ONLINE_NAMES = {
+    "Mateus Duro": "Mateus",  # turma e autorização por confirmar
     # 6.º D: os encarregados de educação já autorizaram os nomes completos (11/12/2026).
 }
 def _short(t):

@@ -44,6 +44,7 @@ Oct 20, 2026 · @Susana
    - Bolo de cenoura, maçã e aveia
    - Pudim de aveia
    - Bolo de brigadeiro
+   - Panquecas de aveia com chocolate
 6. Dicas para habituar o paladar
 7. Alergias e intolerâncias
 
@@ -1167,6 +1168,41 @@ Um bolo de chocolate escuro, com cobertura cremosa de cacau, natas e abacate.
 
 *Adaptado da receita do 6.º I (grupo B).*
 
+### Panquecas de aveia com chocolate
+
+&#91;image: Ilustração das panquecas de aveia com chocolate\]
+
+Panquecas fofas de banana e aveia, com chocolate negro na massa.
+
+**Tempo:** 20 min · **Forno:** não precisa · **Doses:** cerca de 12 panquecas
+
+**Ingredientes**
+
+- 2 bananas maduras, esmagadas
+- 4 ovos
+- 3 colheres de sopa de azeite
+- ½ chávena de leite de coco
+- 4 colheres de sopa de farinha sem glúten
+- 1 chávena de flocos de aveia
+- 1 colher de chá de fermento
+- 3 colheres de chá de aroma de baunilha
+- 3 a 5 colheres de chá de xarope de tâmara
+- 40 g de chocolate negro (70% cacau ou mais)
+
+**Preparação**
+
+1. Derreter o chocolate em banho-maria, ou no micro-ondas em intervalos curtos.
+2. Numa taça, bater os ovos com as bananas, o azeite, o leite de coco, a baunilha e o xarope de tâmara.
+3. Juntar o chocolate derretido e mexer bem.
+4. Juntar os flocos de aveia, a farinha e o fermento e mexer até ficar homogéneo. Deixar repousar 5 minutos.
+5. Aquecer uma frigideira antiaderente em lume médio-baixo, com um fio de azeite.
+6. Deitar pequenas porções de massa e cozinhar cerca de 2 minutos de cada lado.
+7. Servir polvilhadas com canela ou com um fio de mel.
+
+**Dica:** começar com 3 colheres de xarope e provar: com bananas bem maduras pode não ser preciso mais. Com chocolate na massa queimam com facilidade, por isso o lume deve ser brando. Para quem tem doença celíaca, usar aveia certificada sem glúten.
+
+*Receita de Mateus Duro.*
+
 ## Dicas para habituar o paladar
 
 1. Reduzir aos poucos: o paladar adapta-se em poucas semanas.
@@ -1241,6 +1277,7 @@ São das alergias mais frequentes e podem ser graves. Nas receitas em que são d
 | Bolo de cenoura, maçã e aveia | Aveia\* | — | Sim | — |
 | Pudim de aveia | Aveia\* | Sim (manteiga) | Sim | — |
 | Bolo de brigadeiro | Sim | Sim (natas) | Sim | — |
+| Panquecas de aveia com chocolate | Aveia\* | Ver rótulo | Sim | — |
 
 \* Sem glúten apenas se a aveia for certificada "sem glúten".
 
