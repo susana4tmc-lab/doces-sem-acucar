@@ -19,7 +19,7 @@ IMAGES = {
     "Frutos secos": ("afogados-retro.png", "#B4527F"),
     "Panquecas de banana": ("panquecas-retro.png", "#6C4F8C"),
     "Bolinhas": ("bolinhas-retro.png", "#2E7D5B"),
-    "Muffins": ("muffins-retro.png", "#4F9FC4"),
+    "Muffins de aveia": ("muffins-retro.png", "#4F9FC4"),
     "Ahhh": ("nada-retro.png", "#8C5A3C"),
     "Tiramisu": ("tiramisu-retro.png", "#6B4A3A"),
     "Bolo de chocolate e feijão": ("feijao-retro.png", "#556B2F"),
@@ -45,6 +45,7 @@ IMAGES = {
     "Pudim de aveia": ("pudim-retro.png", "#7A9E7E"),
     "Bolo de brigadeiro": ("brigadeiro-retro.png", "#C95B4A"),
     "Panquecas de aveia": ("mateus-retro.png", "#3E7A8C"),
+    "Muffins de batata-doce": ("batata-retro.png", "#5E8C4A"),
 }
 
 

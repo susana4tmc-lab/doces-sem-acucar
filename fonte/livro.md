@@ -44,6 +44,7 @@ Oct 20, 2026 · @Susana
    - Pudim de aveia
    - Bolo de brigadeiro
    - Panquecas de aveia com chocolate
+   - Muffins de batata-doce
 6. Dicas para habituar o paladar
 7. Alergias e intolerâncias
 
@@ -1189,6 +1190,35 @@ Panquecas fofas de banana e aveia, com chocolate negro na massa.
 
 *Receita de Mateus Duro.*
 
+### Muffins de batata-doce
+
+&#91;image: Ilustração dos muffins de batata-doce\]
+
+Muffins fofos de batata-doce e aveia, sem farinha e sem açúcar: a batata-doce já é doce.
+
+**Tempo:** 10 min + 20 min de forno · **Forno:** 180 °C · **Doses:** 6 a 8 muffins
+
+**Ingredientes**
+
+- 1 batata-doce média, cozida
+- 3 ovos
+- 4 colheres de sopa de flocos de aveia
+- ¼ de chávena de frutos secos picados, e mais para decorar
+- 1 colher de sobremesa de fermento em pó
+- 1 colher de sobremesa de canela
+- Pasta de tâmaras q.b., para quem quiser mais doce (opcional)
+
+**Preparação**
+
+1. Ligar o forno a 180 °C.
+2. Esmagar a batata-doce com um garfo e juntar os restantes ingredientes. Mexer bem.
+3. Distribuir a massa por forminhas de queques e decorar com frutos secos.
+4. Levar ao forno 20 minutos.
+
+**Dica:** para fazer a pasta de tâmaras, triturar 3 ou 4 tâmaras demolhadas com um pouco de água. Para ser sem glúten, usar aveia certificada.
+
+*Receita da enfermeira Vânia Medeiros, UCC Loures.*
+
 ## Dicas para habituar o paladar
 
 1. Reduzir aos poucos: o paladar adapta-se em poucas semanas.
@@ -1263,6 +1293,7 @@ São das alergias mais frequentes e podem ser graves. Nas receitas em que são d
 | Pudim de aveia | Aveia\* | Sim (manteiga) | Sim | — |
 | Bolo de brigadeiro | Sim | Sim (natas) | Sim | — |
 | Panquecas de aveia com chocolate | Aveia\* | Ver rótulo | Sim | — |
+| Muffins de batata-doce | Aveia\* | — | Sim | Sim |
 
 \* Sem glúten apenas se a aveia for certificada "sem glúten".
 

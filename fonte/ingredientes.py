@@ -29,6 +29,7 @@ VOCAB = [
     ("frutos vermelhos", [r"mirtilos?", r"framboesas?"]),
     ("laranja", [r"laranja"]),
     ("limão", [r"lim[aã]o"]),
+    ("batata-doce", [r"batata[- ]doce"]),
     ("abóbora", [r"ab[oó]bora"]),
     ("cenoura", [r"cenouras?"]),
     ("beterraba", [r"beterraba"]),

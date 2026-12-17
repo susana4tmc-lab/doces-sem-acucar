@@ -13,7 +13,7 @@ IMG = [
     ("Bolo de banana e canela", "bolo-banana", "#D9483B"), ("Bolo de banana com mel", "bolo-nozes", "#7A8B3C"),
     ("Mousse de chocolate", "mousse", "#2F5D7C"), ("Frutos secos", "afogados", "#B4527F"),
     ("Panquecas de banana", "panquecas", "#6C4F8C"), ("Bolinhas", "bolinhas", "#2E7D5B"),
-    ("Muffins", "muffins", "#4F9FC4"), ("Ahhh", "nada", "#8C5A3C"),
+    ("Muffins de aveia", "muffins", "#4F9FC4"), ("Ahhh", "nada", "#8C5A3C"),
     ("Tiramisu", "tiramisu", "#6B4A3A"), ("Bolo de chocolate e feijão", "feijao", "#556B2F"),
     ("Bolo Red Velvet", "redvelvet", "#C24A6A"),
     ("Salame", "salame", "#2F6B4F"),
@@ -37,6 +37,7 @@ IMG = [
     ("Pudim de aveia", "pudim", "#7A9E7E"),
     ("Bolo de brigadeiro", "brigadeiro", "#C95B4A"),
     ("Panquecas de aveia", "mateus", "#3E7A8C"),
+    ("Muffins de batata-doce", "batata", "#5E8C4A"),
 ]
 
 
