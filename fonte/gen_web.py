@@ -125,6 +125,13 @@ def _short(t):
     return t
 for r in recipes:
     r["credit"], r["tip"] = _short(r["credit"]), _short(r["tip"])
+def _size(name):
+    p = os.path.join(os.path.dirname(os.path.abspath(out)), name)
+    try:
+        return f"{os.path.getsize(p) / 1e6:.1f} MB".replace(".", ",")
+    except OSError:
+        return "PDF"
+PDF_SIZES = {"a4": _size("doces-sem-acucar-A4.pdf"), "a5": _size("doces-sem-acucar-livrinho-A5.pdf")}
 DATA = json.dumps({"recipes": recipes, "chapters": chapters, "pantry": PANTRY, "sat": ING.SATISFY}, ensure_ascii=False)
 
 page = r'''<!doctype html>
@@ -231,6 +238,39 @@ section.block { padding-block: 26px 8px; }
 .grouphead { grid-column: 1 / -1; font-family: var(--label); font-weight: 600; font-size: 1rem; margin: 6px 0 -4px; color: var(--ink); }
 
 .adj { color: var(--cherry); font-size: .92em; }
+/* imprimir o livro */
+.printbox { background: var(--card); border: 3px solid var(--ink); border-radius: 22px; padding: 18px; }
+.printbox h2 { font-size: 1.6rem; margin: 0 0 4px; }
+.printbox p { margin: 0 0 12px; color: var(--ink-soft); }
+.dl { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: 12px; }
+.dl a { display: grid; gap: 2px; text-decoration: none; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; padding: 12px 16px 12px 52px; position: relative; }
+.dl a::before { content: "⤓"; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 1.5rem; color: var(--cherry); }
+.dl b { font-family: var(--label); font-weight: 600; }
+.dl small { color: var(--ink-soft); font-size: .82rem; }
+.printbox .howto { font-size: .85rem; margin: 0; }
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  :root { --paper: #fff; --card: #fff; }
+  body { background: #fff !important; color: #222 !important; }
+  .bar, .tools, .pager, .hint, .ingr input, .al { display: none !important; }
+  article.wrap { max-width: none; padding: 0; }
+  .rhead img { max-width: 55%; max-height: 55mm; object-fit: contain; display: block; margin: 0 auto 6px; }
+  .rhead h1 { font-size: 22pt; margin: 4px 0; }
+  body { font-size: 10.5pt; }
+  article.wrap { display: grid; grid-template-columns: 1fr 1.25fr; column-gap: 8mm; align-items: start; }
+  .rhead, .tip, .credit { grid-column: 1 / -1; }
+  .panel, .tip { border: 1.2px solid #999 !important; box-shadow: none !important; break-inside: avoid; margin: 5px 0; padding: 6px 10px; }
+  .panel h2 { font-size: 12pt; margin: 0 0 4px; }
+  .ingr li, .steps li { break-inside: avoid; padding: 2px 0 !important; min-height: 0 !important; border: 0 !important; }
+  .ingr label { padding: 0 !important; min-height: 0 !important; }
+  .steps li { margin: 0 0 3px !important; }
+  .pills { margin: 4px 0 0; }
+  .ingr label span { text-decoration: none !important; opacity: 1 !important; }
+  .credit { margin-top: 6px; }
+  a { color: inherit; text-decoration: none; }
+}
+
 /* cartões */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .rcard { display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: inherit; background: var(--card); border: 3px solid var(--ink);
@@ -327,6 +367,7 @@ section.block { padding-block: 26px 8px; }
 <script>
 const DATA = __DATA__;
 const FORM = "https://forms.gle/4NQwqCLPMVdaoxg66";
+const PDF_A4 = "__PDFA4__", PDF_A5 = "__PDFA5__";
 const app = document.getElementById("app");
 const back = document.getElementById("back");
 back.addEventListener("click", () => { location.hash = ""; });
@@ -430,6 +471,15 @@ function home() {
     <p class="hint" id="ghint" style="margin:-6px 0 14px;font-size:.85rem;color:var(--ink-soft)" hidden>Inclui receitas com aveia: usar aveia certificada sem glúten.</p>
     <div class="grid" id="grid"></div>
   </section>
+  <section class="block wrap" aria-labelledby="h-print"><div class="printbox">
+    <h2 id="h-print">Imprimir o livro</h2>
+    <p>Estes ficheiros estão sempre na versão mais recente do livro.</p>
+    <div class="dl">
+      <a href="doces-sem-acucar-A4.pdf" download><b>Livro completo</b><small>PDF em A4 · ${PDF_A4}</small></a>
+      <a href="doces-sem-acucar-livrinho-A5.pdf" download><b>Livrinho para imprimir em casa</b><small>PDF em A4 deitado, para dobrar ao meio · ${PDF_A5}</small></a>
+    </div>
+    <p class="howto">Para o livrinho: imprimir em frente e verso, virando pela margem curta. Depois, empilhar as folhas pela ordem, dobrar ao meio e agrafar na dobra.</p>
+  </div></section>
   <section class="block wrap"><div class="share">
     <div><h2>Tem uma receita sem açúcar?</h2>
     <p>Partilhe-a connosco. A equipa de Saúde Escolar lê todas as receitas e algumas entram na próxima edição do livro.</p></div>
@@ -496,6 +546,7 @@ function recipe(r) {
     <div class="tools">
       <button type="button" id="wake" aria-pressed="${wake ? "true" : "false"}">Manter o ecrã ligado</button><small></small>
       <button type="button" id="clear">Limpar ingredientes riscados</button>
+      <button type="button" id="print">Imprimir esta receita</button>
       <a class="sharelink" href="${FORM}" target="_blank" rel="noopener">Partilhar uma receita da minha família ›</a>
     </div>
     <nav class="pager" aria-label="Outras receitas">
@@ -507,6 +558,7 @@ function recipe(r) {
     const sel = [...app.querySelectorAll(".ingr input:checked")].map(c => +c.dataset.n); store.set("chk-" + r.id, sel); }));
   document.getElementById("clear").addEventListener("click", () => {
     app.querySelectorAll(".ingr input").forEach(c => c.checked = false); store.set("chk-" + r.id, []); });
+  document.getElementById("print").addEventListener("click", () => window.print());
   const wb = document.getElementById("wake");
   if (!("wakeLock" in navigator)) { wb.hidden = true; wb.nextElementSibling.hidden = true; }
   else wb.addEventListener("click", () => toggleWake(wb));
@@ -529,7 +581,7 @@ function route() {
 window.addEventListener("hashchange", route);
 route();
 </script>
-'''.replace("__DATA__", DATA)
+'''.replace("__DATA__", DATA).replace("__PDFA4__", PDF_SIZES["a4"]).replace("__PDFA5__", PDF_SIZES["a5"])
 page = re.sub(r"\((ajustado: [^)]*)\)", r"<em class='adj'>(\1)<\/em>", page)
 open(out, "w", encoding="utf-8").write(page)
 print(len(recipes), "receitas;", len(chapters), "capítulos;", sum(1 for r in recipes if r["allerg"]), "com alergénios")

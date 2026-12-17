@@ -13,7 +13,7 @@ Esta pasta não é publicada no site (ver `.vercelignore` na raiz).
 | Livrinho A5 para imprimir em casa | gerado com `livro.py ... a5` + `impor.py` |
 | Formulário "Partilhe a sua receita" | https://forms.gle/4NQwqCLPMVdaoxg66 (conta Google da escola; respostas na folha "Receitas recebidas — Doces sem açúcar") |
 
-Regra combinada: **sempre que o livro muda, atualizam-se as três versões** (A4, livrinho A5 e página online).
+Regra combinada: **sempre que o livro muda, atualizam-se as três versões** (A4, livrinho A5 e página online). Os dois PDFs também se descarregam na página online (secção "Imprimir o livro"), por isso copiam-se sempre para a raiz.
 
 ## Como atualizar
 
@@ -26,7 +26,9 @@ Regra combinada: **sempre que o livro muda, atualizam-se as três versões** (A4
    python3 fit.py <pasta> livro.md "Doces sem açúcar - Receitas para a Família.pdf"   # A4; encolhe a ilustração de quem passar de uma página
    python3 livro.py <pasta> livro.md a5.pdf a5
    python3 impor.py a5.pdf "Doces sem açúcar - Livrinho A5 para imprimir.pdf"
-   python3 gen_web.py <pasta> livro.md ../index.html
+   cp "Doces sem açúcar - Receitas para a Família.pdf" ../doces-sem-acucar-A4.pdf
+   cp "Doces sem açúcar - Livrinho A5 para imprimir.pdf" ../doces-sem-acucar-livrinho-A5.pdf
+   python3 gen_web.py <pasta> livro.md ../index.html   # depois dos PDFs: mostra o tamanho de cada um
    ```
    Para o site, copiar também as ilustrações novas para `../img/` em JPG (1200 px, qualidade 84).
    O ícone da app (queque retro) gera-se com `python3 icone.py <pasta> ../icons`; o `manifest.webmanifest` na raiz dá o nome "Doces" e as cores quando os pais põem o site no ecrã do telemóvel.
