@@ -242,7 +242,7 @@ Um bolo de chocolate escuro e fofo, adoçado com banana.
 5. Deitar no tabuleiro e levar ao forno cerca de 25 minutos.
 6. Deixar arrefecer e cortar em quadrados.
 
-**Dica:** escolher cacau em pó 100%, e não "chocolate em pó", que costuma ter muito açúcar. Ler sempre o rótulo.
+**Dica:** escolher cacau em pó 100%, e não "chocolate em pó", que costuma ter muito açúcar. Ler sempre o rótulo. Se as bananas não forem muito maduras e doces, o brownie fica amargo: nesse caso, juntar também 1 a 2 colheres de sopa de mel.
 
 *Também proposto por Martim Lourenço e Daniel Ramires Romão, 6.º D.*
 
