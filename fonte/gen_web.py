@@ -257,7 +257,7 @@ section.block { padding-block: 26px 8px; }
   @page { size: A4; margin: 14mm; }
   :root { --paper: #fff; --card: #fff; }
   body { background: #fff !important; color: #222 !important; }
-  .bar, .tools, .pager, .hint, .ingr input, .al { display: none !important; }
+  .bar, .tools, .pager, .hint, .ingr input, .al, .tried { display: none !important; }
   article.wrap { max-width: none; padding: 0; }
   .rhead img { max-width: 55%; max-height: 55mm; object-fit: contain; display: block; margin: 0 auto 6px; }
   .rhead h1 { font-size: 22pt; margin: 4px 0; }
@@ -323,6 +323,13 @@ section.block { padding-block: 26px 8px; }
 .tip { margin-top: 16px; border: 2.5px dashed var(--ct); border-radius: 16px; padding: 12px 16px; }
 .tip strong { display: inline-block; font-family: var(--label); font-weight: 600; background: var(--c); color: #fff; border-radius: 8px; padding: 1px 10px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
 .tip p { margin: 0; }
+.fam { margin: 18px 0 6px; background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 12px 16px; }
+.fam h2 { font-family: var(--label); font-size: 1.05rem; margin: 0 0 6px; }
+.fam blockquote { margin: 8px 0; padding: 0 0 8px; border-bottom: 1px dashed var(--line); }
+.fam blockquote:last-child { border-bottom: 0; padding-bottom: 0; }
+.fam blockquote p { margin: 0; font-style: italic; }
+.fam footer { font-size: .85rem; color: var(--ink-soft); margin-top: 2px; }
+.tried { display: inline-block; margin: 12px 0 4px; background: var(--mustard); color: #3B2414; border: 2px solid var(--ink); border-radius: 999px; padding: 8px 16px; font-family: var(--label); font-weight: 600; text-decoration: none; }
 .credit { text-align: right; font-family: var(--label); color: var(--ct); margin: 10px 0 0; }
 .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .tools button { border: 2px solid var(--ink); background: var(--card); border-radius: 999px; padding: 8px 16px; font-family: var(--label); font-weight: 500; }
@@ -372,6 +379,9 @@ section.block { padding-block: 26px 8px; }
 const DATA = __DATA__;
 const FORM = "https://forms.gle/4NQwqCLPMVdaoxg66";
 const PDF_A4 = "__PDFA4__", PDF_A5 = "__PDFA5__";
+// Dicas das famílias: formulário "Experimentei esta receita!" (link pré-preenchido com RECEITA) e separador publicado em CSV
+const SUG_FORM = "";
+const SUG_CSV = "";
 const app = document.getElementById("app");
 const back = document.getElementById("back");
 back.addEventListener("click", () => { location.hash = ""; });
@@ -535,6 +545,39 @@ async function toggleWake(btn) {
   } catch (e) { btn.nextElementSibling.textContent = "Este telemóvel não permite manter o ecrã ligado a partir desta página."; }
 }
 
+let tipsCache = null;
+function parseCSV(t) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+async function loadTips() {
+  if (!SUG_CSV) return [];
+  if (tipsCache) return tipsCache;
+  try {
+    const res = await fetch(SUG_CSV + (SUG_CSV.includes("?") ? "&" : "?") + "t=" + Math.floor(Date.now() / 300000));
+    const rows = parseCSV(await res.text()).slice(1).filter(x => (x[0] || "").trim() && (x[1] || "").trim());
+    tipsCache = rows.map(([rec, tip, name]) => ({ rec: norm(rec.trim()), tip: tip.trim(), name: (name || "").trim() }));
+  } catch (e) { tipsCache = []; }
+  return tipsCache;
+}
+async function showTips(r) {
+  const tips = (await loadTips()).filter(t => t.rec === norm(r.title));
+  const box = document.getElementById("fam");
+  if (!box || !tips.length) return;
+  document.getElementById("famlist").innerHTML = tips.map(t =>
+    `<blockquote><p>“${esc(t.tip)}”</p>${t.name ? `<footer>— ${esc(t.name)}</footer>` : ""}</blockquote>`).join("");
+  box.hidden = false;
+}
+
 function recipe(r) {
   back.hidden = false;
   const i = DATA.recipes.indexOf(r), prev = DATA.recipes[i - 1], next = DATA.recipes[i + 1];
@@ -556,6 +599,8 @@ function recipe(r) {
     <div class="panel"><h2>Preparação</h2><ol class="steps">${r.prep.map(x => `<li><span>${x}</span></li>`).join("")}</ol></div>
     <div class="tip"><strong>Dica</strong><p>${r.tip}</p></div>
     ${r.credit ? `<p class="credit">${esc(r.credit)}</p>` : ""}
+    <section class="fam" id="fam" hidden aria-labelledby="h-fam"><h2 id="h-fam">💬 Dicas das famílias</h2><div id="famlist"></div></section>
+    ${SUG_FORM ? `<a class="tried" href="${SUG_FORM.replace("RECEITA", encodeURIComponent(r.title))}" target="_blank" rel="noopener">Experimentei! Tenho uma sugestão</a>` : ""}
     <div class="tools">
       <button type="button" id="wake" aria-pressed="${wake ? "true" : "false"}">Manter o ecrã ligado</button><small></small>
       <button type="button" id="clear">Limpar ingredientes riscados</button>
@@ -572,6 +617,7 @@ function recipe(r) {
   document.getElementById("clear").addEventListener("click", () => {
     app.querySelectorAll(".ingr input").forEach(c => c.checked = false); store.set("chk-" + r.id, []); });
   document.getElementById("print").addEventListener("click", () => window.print());
+  showTips(r);
   const wb = document.getElementById("wake");
   if (!("wakeLock" in navigator)) { wb.hidden = true; wb.nextElementSibling.hidden = true; }
   else wb.addEventListener("click", () => toggleWake(wb));
