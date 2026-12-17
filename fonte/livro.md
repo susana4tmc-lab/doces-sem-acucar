@@ -152,6 +152,18 @@ Alguns ingredientes "saudáveis" trazem açúcar ou gorduras de pior qualidade e
 | Arroz tufado, flocos de aveia | Simples, sem mel, açúcar ou chocolate |
 | Leite de coco | Ótimo em algumas receitas, mas muito rico em gordura saturada: não substitui o leite no dia a dia |
 
+### Kit para começar
+
+Para quem nunca fez doces sem açúcar, bastam cinco produtos, além do que quase todos têm em casa (ovos, leite, farinha e azeite):
+
+- **Bananas bem maduras**, com pintas: o adoçante principal do livro (12 receitas)
+- **Tâmaras sem caroço**: para pastas, bolos e coberturas (8 receitas)
+- **Cacau em pó 100%, sem açúcar**, e não “chocolate em pó” (11 receitas)
+- **Flocos de aveia**: inteiros ou triturados em farinha (14 receitas)
+- **Canela em pó**: dá sensação de doce sem açúcar
+
+Só com isto já se fazem as panquecas de banana e aveia, a minipizza doce de banana e o brownie de cacau e banana. Com uma maçã, também os muffins de aveia e maçã.
+
 ### E os adoçantes?
 
 Os adoçantes não são usados neste livro. A Organização Mundial da Saúde recomenda não os usar para controlar o peso nem para prevenir doenças: a longo prazo não ajudam a perder peso e o seu uso prolongado tem sido associado a mais risco de diabetes tipo 2 e doenças cardiovasculares nos adultos. Esta recomendação não se aplica a pessoas com diabetes.

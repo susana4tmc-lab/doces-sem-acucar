@@ -226,6 +226,9 @@ section.block { padding-block: 26px 8px; }
 .pantry input[type=search] { flex: 1; min-width: 0; font: inherit; font-size: 1rem; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); }
 .pantry input[type=search]:focus { outline: 3px solid var(--mustard); outline-offset: 1px; }
 .pantry .clear { border: 2px solid var(--ink); background: var(--card); border-radius: 999px; padding: 6px 14px; font-family: var(--label); font-size: .85rem; color: var(--ink); }
+.kit { margin-top: 12px; background: var(--paper); border: 2px dashed var(--line); border-radius: 16px; padding: 10px 14px; }
+.kit p { margin: 0 0 8px; font-size: .9rem; color: var(--ink); }
+.kit button { border: 2px solid var(--ink); background: var(--mustard); color: #3B2414; border-radius: 999px; padding: 6px 14px; font-family: var(--label); font-weight: 600; font-size: .88rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
 .chips button { border: 2px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 5px 12px; font-family: var(--label); font-size: .86rem; }
 .chips button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
@@ -460,6 +463,10 @@ function home() {
         <input type="search" id="q" placeholder="Procurar ingrediente (ex.: banana)" aria-labelledby="h-tenho" autocomplete="off" enterkeyhint="done">
         <button type="button" class="clear" id="clear" hidden>Limpar</button>
       </div>
+      <div class="kit">
+        <p><b>Ainda não tem nada em casa?</b> Comece por este kit: bananas bem maduras, tâmaras, cacau 100% sem açúcar, flocos de aveia e canela. Com ovos, leite, farinha e azeite, já dá para várias receitas.</p>
+        <button type="button" id="kit">Ver o que se faz com o kit</button>
+      </div>
       <div class="chips" id="chips" aria-label="Ingredientes"></div>
       <button type="button" class="more" id="more"></button>
       <small class="note">Contamos que tem água, sal, fermento e canela. O leite e a bebida vegetal trocam-se, tal como o azeite e o óleo de coco.</small>
@@ -508,6 +515,11 @@ function home() {
   document.getElementById("chips").addEventListener("click", e => {
     const b = e.target.closest("button[data-k]"); if (!b) return;
     toggle(b.dataset.k); if (q.value) { q.value = ""; renderChips(); }
+  });
+  document.getElementById("kit").addEventListener("click", () => {
+    have = new Set(["banana", "tâmaras", "cacau", "aveia", "ovos", "leite", "farinha de trigo", "azeite"].filter(k => DATA.pantry.includes(k)));
+    store.set("doces-tenho", [...have]); renderChips(); renderGrid();
+    document.getElementById("h-rec").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   document.getElementById("more").addEventListener("click", () => { chipsOpen = !chipsOpen; renderChips(); });
   document.getElementById("clear").addEventListener("click", () => { have.clear(); store.set("doces-tenho", []); renderChips(); renderGrid(); });
