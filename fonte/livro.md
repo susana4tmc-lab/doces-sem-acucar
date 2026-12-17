@@ -20,7 +20,6 @@ Oct 20, 2026 · @Susana
    - Panquecas de banana e aveia
    - Bolinhas energéticas
    - Muffins de aveia e maçã
-   - Ahhh… nada! Bolinhas de banana e coco
    - Tiramisu de chia
    - Bolo de chocolate e feijão preto
    - Bolo Red Velvet
@@ -387,7 +386,7 @@ Só quatro ingredientes, uma taça e uma frigideira. Ideais para o pequeno-almo�
 
 **Dica:** servir com fruta fresca às rodelas ou iogurte natural. Se não tiver farinha de aveia, basta triturar flocos de aveia na varinha mágica.
 
-*Também proposta por Lucas e Maria Inês Ventura, 6.º D, e pelo 6.º I (grupo E).*
+*Também proposta por Lucas e Maria Inês Ventura, 6.º D, e por Carolina Ferrinha, Laura Timóteo, Simão Ribeiro, Josué Romão e Vicente Leite, 6.º I.*
 
 ### Bolinhas energéticas
 
@@ -443,32 +442,7 @@ Um lanche rápido, sem glúten, sem lactose e adoçado só com maçã. Faz-se tu
 
 *Uma versão com banana, em vez de maçã, foi proposta por Margarida Ribeiro, 6.º D.*
 
-*Uma versão com iogurte e mel, sem fruta, foi proposta pelo 6.º I (grupo D).*
-
-### Ahhh… nada! Bolinhas de banana e coco
-
-&#91;image: Ilustração das bolinhas de banana e coco\]
-
-A receita mais fácil do livro: um prato, um garfo e cinco minutos. As crianças fazem-na sozinhas.
-
-**Tempo:** 5 min · **Forno:** não precisa · **Doses:** cerca de 8 bolinhas
-
-**Ingredientes**
-
-- 1 banana madura
-- Cacau em pó 100%, sem açúcar, q.b.
-- 1 colher de chá de mel (opcional)
-- Coco ralado sem açúcar q.b.
-
-**Preparação**
-
-1. Num prato, esmagar a banana com um garfo.
-2. Juntar o cacau e o mel e misturar bem.
-3. Com as mãos, fazer bolinhas.
-4. Passar as bolinhas pelo coco ralado.
-5. Está pronto!
-
-**Dica:** se a massa estiver mole demais para moldar, juntar mais coco ralado ou deixar 15 minutos no frigorífico. Com uma banana bem madura, o mel pode ficar de fora.
+*Uma versão com iogurte e mel, sem fruta, foi proposta por Laura Ferreira, Tiago Almeida, Tomás Martins e Tainara Adão, 6.º I.*
 
 ### Tiramisu de chia
 
@@ -594,7 +568,7 @@ Não vai ao forno e adoça-se só com tâmaras e chocolate negro. As crianças a
 
 *Inspirado numa receita publicada no The News.*
 
-*Também proposto por Leonor Silva, 6.º D, e pelo 6.º I (grupo C).*
+*Também proposto por Leonor Silva, 6.º D, e por Gabriel Abreu, Nicole Cassamá, Melissa Sanlez e Salvador Pinheiro, 6.º I.*
 
 ### Doce de abóbora, maçã e laranja
 
@@ -655,7 +629,7 @@ O chocolate encontra a fruta, e as tâmaras dão a doçura.
 
 **Dica:** muitas bases de pizza compradas levam açúcar: ler o rótulo. Também se pode usar a base de banana da receita seguinte.
 
-*Receita da turma do 6.º E — projeto do Dia da Alimentação 2026.*
+*Receita de Asafe, Lucas, Mellody e Thamires, 6.º E — projeto do Dia da Alimentação 2026.*
 
 ### Minipizza doce de banana
 
@@ -686,7 +660,7 @@ Uma base feita na frigideira, com creme de cacau e fruta fresca por cima.
 
 **Dica:** o truque do grupo é a banana madura, que adoça a base e o creme sem açúcar nem mel. Para mais pessoas, multiplicar a receita e fazer uma base de cada vez.
 
-*Receita da turma do 6.º E — projeto do Dia da Alimentação 2026.*
+*Receita de Asafe, Lucas, Mellody e Thamires, 6.º E — projeto do Dia da Alimentação 2026.*
 
 ### Bolo de cenoura e chocolate
 
@@ -720,7 +694,7 @@ Duas propostas da turma num só bolo: com tâmaras ou com banana.
 
 **Dica:** versão com banana: 2 bananas maduras na massa e 1 na cobertura em vez das tâmaras; 2½ chávenas de farinha de trigo em vez da aveia; azeite suave em vez do óleo de coco.
 
-*Receita da turma do 6.º E, a partir das propostas de dois grupos — projeto do Dia da Alimentação 2026.*
+*Receita do 6.º E, a partir das propostas de Luana, Wallentina e Guilherme e de Ailton, Davih, Laura e Ângelo — projeto do Dia da Alimentação 2026.*
 
 ### Bolo de caneca de cenoura e alfarroba
 
@@ -751,7 +725,7 @@ Um doce em poucos minutos, feito no micro-ondas.
 
 **Dica:** a alfarroba dá cor e um sabor parecido com o do cacau. A caneca sai muito quente: um adulto tira-a do micro-ondas.
 
-*Receita da turma do 6.º E — projeto do Dia da Alimentação 2026.*
+*Receita de Letícia, Cláudio, Lorena e Lueji, 6.º E — projeto do Dia da Alimentação 2026.*
 
 ### Bolachas de amêndoa
 
@@ -1133,7 +1107,7 @@ Um pudim de forno feito no liquidificador, adoçado com um pouco de mel.
 
 **Dica:** a noz-moscada tem um sabor forte: para os mais novos, meia colher de chá chega. Fica bem com fruta fresca.
 
-*Receita do 6.º I (grupo A).*
+*Receita de Maria João, André Pinhão, Leonor Botelho, Merciane Tavares e Guilherme Mourato, 6.º I.*
 
 ### Bolo de brigadeiro
 
@@ -1162,11 +1136,11 @@ Um bolo de chocolate escuro, com cobertura cremosa de cacau, natas e abacate.
 3. Juntar o óleo de coco e a água quente e envolver bem.
 4. Acrescentar a farinha e o cacau e, por fim, o fermento.
 5. Deitar na forma e levar ao forno 30 a 35 minutos. Deixar arrefecer.
-6. Para a cobertura, bater as natas bem frias, juntar o cacau e o abacate e misturar até ficar cremoso. Espalhar no bolo frio e decorar com chocolate ralado.
+6. Cobertura: bater as natas frias com o cacau e o abacate até ficar cremoso. Espalhar no bolo frio e decorar com o chocolate.
 
-**Dica:** os ajustes estão assinalados nos ingredientes: com só 2 colheres de tâmara o bolo ficava amargo, e o chocolate granulado tem açúcar. O abacate não se sente na cobertura. Guardar no frigorífico.
+**Dica:** ajustes assinalados nos ingredientes: com só 2 colheres de tâmara o bolo ficava amargo, e o granulado tem açúcar. Guardar no frigorífico.
 
-*Adaptado da receita do 6.º I (grupo B).*
+*Adaptado da receita de Tomás Simões, Madalena Guedes, Giovanna Bonfim, Vicente Temóteo e Eric Oliveira, 6.º I.*
 
 ### Panquecas de aveia com chocolate
 
@@ -1253,7 +1227,6 @@ São das alergias mais frequentes e podem ser graves. Nas receitas em que são d
 | Panquecas de banana e aveia | Aveia\* | — | Sim | — |
 | Bolinhas energéticas | Aveia\* | Ver rótulo | — | Sim (e amendoim) |
 | Muffins de aveia e maçã | Aveia\* | — | Sim | — |
-| Ahhh… nada! Bolinhas de banana e coco | — | — | — | — |
 | Tiramisu de chia | — | Sim | — | — |
 | Bolo de chocolate e feijão preto | — | — | Sim | — |
 | Bolo Red Velvet | Sim (espelta) | Sim (natas) | Sim | — |
