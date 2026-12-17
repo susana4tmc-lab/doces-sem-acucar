@@ -105,7 +105,7 @@ def needs(lines):
         found = parse_line(plain)
         if not found:
             continue
-        optional = bool(OPTIONAL.search(plain)) or (bool(DECOR.search(plain)) and not re.match(r"\s*\d", plain))
+        optional = bool(OPTIONAL.search(plain)) or (bool(DECOR.search(plain)) and not re.match(r"\s*[\d¼½⅓⅔¾]", plain))
         low = re.sub(r"\(?\d+\s*% (?:de )?cacau(?: ou mais)?\)?", " ", plain.lower())
         is_alt = bool(re.search(r"\bou\b|à escolha", low))
         if is_alt:
