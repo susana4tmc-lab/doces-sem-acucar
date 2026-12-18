@@ -109,8 +109,8 @@ function criarFormularioSugestoes() {
   const pt = /^(pt|es|fr|it|de|nl)/.test(ss.getSpreadsheetLocale());
   const a = pt ? ';' : ',', c = pt ? '\\' : ',';
   pub.getRange('A2').setFormula(
-    '=IFERROR(FILTER({' + ref(R) + c + ref(D) + c + 'ARRAYFORMULA(IF(' + ref(I) + '="Com o nome que indico abaixo"' + a + ref(N) + a + '""))}' + a +
-    'LOWER(TRIM(' + ref(P) + '))="sim")' + a + '"")');
+    '=ARRAYFORMULA(IFERROR(FILTER({' + ref(R) + c + ref(D) + c + 'IF(' + ref(I) + '="Com o nome que indico abaixo"' + a + ref(N) + a + '"")}' + a +
+    ref(P) + '="sim")' + a + '""))');
   pub.getRange('E1').setValue('Este separador preenche-se sozinho. Não escreva aqui: marque "sim" na coluna Publicar do separador Sugestões.');
 
   // --- Links ---
