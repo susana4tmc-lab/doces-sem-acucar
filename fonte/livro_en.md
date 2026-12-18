@@ -12,7 +12,7 @@
 
 ## Introduction
 
-This book was born on Food Day, celebrated on 16 October 2026 at João Villaret Primary and Lower Secondary School (EB João Villaret), with the theme "sugar-free treats".
+This book was born on Food Day, celebrated on 16 October 2026 at EB João Villaret, with the theme "sugar-free treats".
 
 On that day, pupils, teachers and families made and shared recipes sweetened with fruit, and the whole school got to taste them. The motto was simple: *fruit sweetens, skin and all*.
 
