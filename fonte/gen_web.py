@@ -38,6 +38,7 @@ IMG = [
     ("Bolo de brigadeiro", "brigadeiro", "#C95B4A"),
     ("Panquecas de aveia", "mateus", "#3E7A8C"),
     ("Muffins de batata-doce", "batata", "#5E8C4A"),
+    ("Rodelas de maçã", "rodelas", "#4A7FA8"),
 ]
 
 

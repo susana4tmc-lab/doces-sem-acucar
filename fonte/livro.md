@@ -969,6 +969,8 @@ Só três ingredientes: a maçã assada faz o resto.
 
 *Receita de Eduardo Barroso, 6.º D.*
 
+*Também se pode fazer em rodelas: cortar as maçãs em rodelas com casca, tirar o centro e envolver cada uma em tiras finas de massa folhada (cerca de 20 minutos no forno). Proposta por Anabela Agostinho.*
+
 ### Bolo de espinafres
 
 &#91;image: Ilustração do bolo de espinafres\]

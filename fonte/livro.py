@@ -46,6 +46,7 @@ IMAGES = {
     "Bolo de brigadeiro": ("brigadeiro-retro.png", "#C95B4A"),
     "Panquecas de aveia": ("mateus-retro.png", "#3E7A8C"),
     "Muffins de batata-doce": ("batata-retro.png", "#5E8C4A"),
+    "Rodelas de maçã": ("rodelas-retro.png", "#4A7FA8"),
 }
 
 
