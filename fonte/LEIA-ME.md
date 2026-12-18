@@ -11,6 +11,7 @@ Esta pasta não é publicada no site (ver `.vercelignore` na raiz).
 | Página online para os pais | https://doces-sem-acucar-jv.vercel.app (publicada pelo Vercel a partir da raiz deste repositório) |
 | PDF A4 | gerado com `livro.py` |
 | Livrinho A5 para imprimir em casa | gerado com `livro.py ... a5` + `impor.py` |
+| Formulário "Experimentei esta receita!" (dicas das famílias) | criado com `formulario-sugestoes.gs`; respostas no separador "Sugestões" da mesma folha; a coluna "Publicar" = sim faz a dica aparecer na página (separador "Sugestões publicadas", publicado na Web em CSV; links em `SUG_FORM` e `SUG_CSV` no gen_web.py) |
 | Formulário "Partilhe a sua receita" | https://forms.gle/4NQwqCLPMVdaoxg66 (conta Google da escola; respostas na folha "Receitas recebidas — Doces sem açúcar") |
 
 Regra combinada: **sempre que o livro muda, atualizam-se as três versões** (A4, livrinho A5 e página online). Os dois PDFs também se descarregam na página online (secção "Imprimir o livro"), por isso copiam-se sempre para a raiz.
