@@ -243,6 +243,23 @@ section.block { padding-block: 26px 8px; }
 
 .adj { color: var(--cherry); font-size: .92em; }
 /* imprimir o livro */
+.install { margin-top: 18px; }
+.install details { background: var(--card); border: 3px solid var(--ink); border-radius: 22px; padding: 12px 16px; }
+.install summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+.install summary::-webkit-details-marker { display: none; }
+.install summary::after { content: "▾"; margin-left: auto; font-size: 1.2rem; transition: transform .2s; }
+.install details[open] summary::after { transform: rotate(180deg); }
+.install .ico { font-size: 1.8rem; }
+.install summary b { display: block; font-size: 1.15rem; }
+.install summary small { display: block; color: var(--ink-soft); }
+.inst-body { padding-top: 10px; }
+.inst-body .cta { margin: 4px 0 10px; }
+.inst-os h3 { margin: 10px 0 4px; font-size: 1.05rem; }
+.inst-os ol { margin: 0 0 6px; padding-left: 22px; }
+.inst-os li { margin: 3px 0; }
+.inst-note { font-size: .9rem; background: #F6E8CC; border-radius: 12px; padding: 8px 12px; margin: 10px 0 2px; }
+@media (display-mode: standalone) { .install { display: none !important; } }
+@media print { .install { display: none !important; } }
 .printbox { background: var(--card); border: 3px solid var(--ink); border-radius: 22px; padding: 18px; }
 .printbox h2 { font-size: 1.6rem; margin: 0 0 4px; }
 .printbox p { margin: 0 0 12px; color: var(--ink-soft); }
@@ -466,6 +483,33 @@ function home() {
     <div class="ribbon">a fruta adoça, com casca e tudo!</div>
     <p class="sub">Dia da Alimentação 2026 · EB João Villaret · Saúde Escolar UCC Loures</p>
   </div></div>
+  <section class="wrap install" id="install" hidden>
+    <details id="instd">
+      <summary><span class="ico">📱</span><span><b>Ter o livro no telemóvel</b><small>Fica com um ícone no ecrã, como uma aplicação</small></span></summary>
+      <div class="inst-body">
+        <button type="button" class="cta" id="instbtn" hidden>Instalar agora</button>
+        <div class="inst-os" data-os="android">
+          <h3>Android</h3>
+          <ol>
+            <li>Abrir esta página no <b>Chrome</b>.</li>
+            <li>Tocar nos <b>três pontinhos ⋮</b>, no canto de cima, à direita.</li>
+            <li>Tocar em <b>Adicionar ao ecrã principal</b> (ou <b>Instalar aplicação</b>).</li>
+            <li>Confirmar em <b>Adicionar</b> ou <b>Instalar</b>.</li>
+          </ol>
+        </div>
+        <div class="inst-os" data-os="ios">
+          <h3>iPhone</h3>
+          <ol>
+            <li>Abrir esta página no <b>Safari</b>.</li>
+            <li>Tocar no botão <b>Partilhar</b> <span class="shr" aria-hidden="true">⬆︎</span> (o quadrado com uma seta para cima, em baixo ou junto ao endereço; se não o vir, tocar primeiro em <b>⋯</b>).</li>
+            <li>Descer na lista e tocar em <b>Adicionar ao ecrã principal</b>.</li>
+            <li>Tocar em <b>Adicionar</b>, no canto de cima.</li>
+          </ol>
+        </div>
+        <p class="inst-note"><b>Abriu o link no WhatsApp, Facebook ou Instagram?</b> Aí não dá para instalar. Toque nos três pontinhos e escolha <b>Abrir no navegador</b> (ou <b>Abrir no Safari</b>, no iPhone), e depois siga os passos.</p>
+      </div>
+    </details>
+  </section>
   <section class="block wrap" aria-labelledby="h-rec">
     <div class="pantry" role="search">
       <h2 id="h-tenho">O que tenho em casa?</h2>
@@ -535,6 +579,26 @@ function home() {
   document.getElementById("more").addEventListener("click", () => { chipsOpen = !chipsOpen; renderChips(); });
   document.getElementById("clear").addEventListener("click", () => { have.clear(); store.set("doces-tenho", []); renderChips(); renderGrid(); });
   renderChips(); renderGrid();
+  setupInstall();
+}
+
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; const b = document.getElementById("instbtn"); if (b) b.hidden = false; });
+window.addEventListener("appinstalled", () => { installEvt = null; const s = document.getElementById("install"); if (s) s.hidden = true; });
+function setupInstall() {
+  const sec = document.getElementById("install"); if (!sec) return;
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (standalone) return;
+  sec.hidden = false;
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
+  sec.querySelectorAll(".inst-os").forEach(d => {
+    d.hidden = (ios && d.dataset.os !== "ios") || (android && d.dataset.os !== "android");
+  });
+  const b = document.getElementById("instbtn");
+  b.hidden = !installEvt;
+  b.onclick = async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; b.hidden = true; };
 }
 
 let wake = null;

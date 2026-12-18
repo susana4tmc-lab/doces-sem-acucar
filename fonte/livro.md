@@ -64,13 +64,9 @@ São receitas simples, com ingredientes fáceis de encontrar. Experimentem-nas c
 
 Um agradecimento muito especial aos professores do PES (Promoção e Educação para a Saúde), pela colaboração e pelo empenho nesta parceria que, todos os anos, se desenvolve com a Saúde Escolar.
 
-Obrigado também aos alunos, à Associação de Pais e a todos os que partilharam as suas receitas.
+Aos alunos do 6.º D, do 6.º E e do 6.º I, que trouxeram as receitas de casa e as partilharam com a escola. A turma do 6.º E fez dos doces sem açúcar o seu projeto de turma no Dia da Alimentação.
 
-Um obrigado especial à turma do 6.º E, que fez das receitas sem açúcar o seu projeto de turma no Dia da Alimentação e trouxe quatro receitas a este livro.
-
-Obrigado também aos alunos do 6.º D, que partilharam muitas receitas para este livro.
-
-Obrigado também aos alunos do 6.º I, que juntaram as suas receitas às dos colegas.
+À Associação de Pais, às famílias e a todos os que enviaram as suas receitas e dicas: este livro é de todos os que o fazem crescer.
 
 *Equipa de Saúde Escolar · UCC Loures*
 

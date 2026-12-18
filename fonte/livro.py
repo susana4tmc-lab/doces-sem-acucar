@@ -212,7 +212,7 @@ tr:nth-child(even) td {{ background: #FBF1DF; }}
 .xlong .hero {{ width: 74mm; }}
 .tip, .cols {{ break-inside: avoid; }}
 .adj {{ color: #B0412E; font-size: .92em; }}
-#agradecimentos {{ break-before: auto; margin-top: 4mm; }}
+#agradecimentos {{ break-before: auto; margin-top: 9mm; }}
 .desc p {{ font-size: 11pt; font-style: italic; margin-bottom: 3mm; }}
 .meta {{ margin-bottom: 5mm; }}
 .pill {{ display: inline-block; background: #F6E8CC; border: 1.5px solid #3B2414; border-radius: 20px; padding: 1mm 3.5mm; margin: 0 2mm 2mm 0; font-size: 9.5pt; }}
