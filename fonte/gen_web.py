@@ -139,8 +139,12 @@ page = r'''<!doctype html>
 <html lang="pt">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Doces sem açúcar</title>
-<meta name="description" content="Receitas doces sem açúcar para as famílias da EB João Villaret. Dia da Alimentação 2026, Saúde Escolar UCC Loures.">
+<title>Doces sem açúcar — Receitas para a Família</title>
+<meta name="description" content="Livro gratuito de receitas de doces sem açúcar para a família: bolos, bolachas e sobremesas adoçados com fruta. EB João Villaret e Saúde Escolar UCC Loures.">
+<link rel="canonical" href="https://doces-sem-acucar-jv.vercel.app/">
+<meta property="og:title" content="Doces sem açúcar — Receitas para a Família">
+<meta property="og:description" content="Livro gratuito de receitas de doces sem açúcar para a família, adoçadas com fruta.">
+<meta property="og:image" content="https://doces-sem-acucar-jv.vercel.app/img/capa.jpg">
 <meta name="theme-color" content="#2F8B89">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
@@ -393,7 +397,7 @@ section.block { padding-block: 26px 8px; }
   <span class="spacer"></span>
   <button class="back" id="back" type="button" hidden>‹ Receitas</button>
 </div></header>
-<main id="app"></main>
+<main id="app"><div class="wrap"><h1>Doces sem açúcar — Receitas para a Família</h1><p>Receitas de doces sem açúcar adicionado, adoçadas com fruta, da EB João Villaret e da Saúde Escolar UCC Loures.</p><ul>__SEOLIST__</ul></div></main>
 
 <script>
 const DATA = __DATA__;
@@ -560,6 +564,7 @@ function home() {
     Enf.ª Susana Ferreira, Enfermeira Especialista em Enfermagem Comunitária, na área de Enfermagem de Saúde Familiar | Saúde Escolar – UCC Loures, ULS Loures-Odivelas</p>
     <p><b>Colaboração na recolha das receitas das turmas participantes (2026/2027):</b><br>
     Professoras Ana Galhardas e Elisa Gouveia – Agrupamento de Escolas João Villaret</p>
+    <p class="privacy"><a href="/receitas/">Lista de todas as receitas</a></p>
     <p class="privacy">Esta página conta as visitas de forma anónima, sem cookies, só para sabermos quantas pessoas a usam.</p>
   </footer>`;
   app.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => {
@@ -703,7 +708,7 @@ function route() {
   const r = DATA.recipes.find(x => x.id === id), c = DATA.chapters.find(x => x.id === id);
   if (r) recipe(r); else if (c) chapter(c); else home();
   window.scrollTo(0, 0);
-  if (r || c) document.title = (r || c).title + " · Doces sem açúcar"; else document.title = "Doces sem açúcar";
+  if (r || c) document.title = (r || c).title + " · Doces sem açúcar"; else document.title = "Doces sem açúcar — Receitas para a Família";
   track(r ? "/receita/" + r.id : c ? "/ler/" + c.id : "/", r ? "/receita/[receita]" : c ? "/ler/[capitulo]" : "/");
 }
 const IS_APP = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -725,9 +730,161 @@ window.addEventListener("appinstalled", () => track("/instalado"));
 window.addEventListener("hashchange", route);
 route();
 </script>
-'''.replace("__DATA__", DATA).replace("__PDFA4__", PDF_SIZES["a4"]).replace("__PDFA5__", PDF_SIZES["a5"])
+'''.replace("__SEOLIST__", "".join(f'<li><a href="/receitas/{r["id"]}/">{r["title"]}</a></li>' for r in recipes)).replace("__DATA__", DATA).replace("__PDFA4__", PDF_SIZES["a4"]).replace("__PDFA5__", PDF_SIZES["a5"])
 page = re.sub(r"\((ajustado: [^)]*)\)", r"<em class='adj'>(\1)<\/em>", page)
 open(out, "w", encoding="utf-8").write(page)
 print(len(recipes), "receitas;", len(chapters), "capítulos;", sum(1 for r in recipes if r["allerg"]), "com alergénios")
 for r in recipes:
     print(r["id"], "|", r["meta"].get("Forno"), "|", r["allerg"] is not None)
+
+# ---------------------------------------------------------------------------
+# Páginas simples para os motores de pesquisa (Google): uma por receita,
+# uma lista de receitas, sitemap.xml e robots.txt.
+# ---------------------------------------------------------------------------
+import html as _html, os as _os
+SITE = "https://doces-sem-acucar-jv.vercel.app"
+ROOT = _os.path.dirname(_os.path.abspath(out))
+ALN_LABELS = {"Glúten": "Glúten", "Lactose": "Lactose", "Ovo": "Ovo", "Frutos secos": "Frutos secos"}
+
+def _plain(h):
+    return _html.unescape(re.sub(r"<[^>]+>", "", h)).strip()
+
+def _adj(h):
+    return re.sub(r"\((ajustado: [^)]*)\)", r"<em class='adj'>(\1)</em>", h)
+
+def _cut(t, n=158):
+    t = re.sub(r"\s+", " ", t).strip()
+    return t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0] + "…"
+
+SEO_CSS = """
+:root { --paper:#FFF8EC; --card:#fff; --cream:#F6E8CC; --ink:#3B2414; --soft:#6E5440; --teal:#2F8B89; --cherry:#C93A2E; --line:#E9D9BF; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 "Nunito Sans","Segoe UI",system-ui,sans-serif; }
+.wrap { max-width:760px; margin:0 auto; padding:18px 18px 40px; }
+.top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+.brand { font-family:"Pacifico",cursive; color:var(--cherry); font-size:1.5rem; text-decoration:none; }
+.open { background:var(--teal); color:#fff; text-decoration:none; border-radius:999px; padding:9px 16px; font:600 .95rem "Fredoka",system-ui,sans-serif; white-space:nowrap; }
+h1 { font-family:"Fredoka",system-ui,sans-serif; font-weight:600; font-size:2rem; line-height:1.15; margin:14px 0 6px; }
+h2 { font-family:"Fredoka",system-ui,sans-serif; font-weight:600; color:var(--teal); margin:22px 0 6px; }
+.hero { width:100%; height:auto; border-radius:22px; border:3px solid var(--ink); display:block; background:var(--cream); }
+.desc { font-size:1.08rem; color:var(--soft); }
+.pills { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.pills span { background:var(--cream); border-radius:999px; padding:4px 12px; font-size:.92rem; }
+.panel { background:var(--card); border:2px solid var(--line); border-radius:18px; padding:6px 18px 12px; margin-top:16px; }
+ul, ol { padding-left:22px; } li { margin:4px 0; }
+.tip { background:var(--cream); border-radius:18px; padding:10px 18px; margin-top:16px; }
+.credit { font-style:italic; color:var(--soft); }
+.adj { color:var(--cherry); font-style:italic; }
+.al { font-size:.92rem; color:var(--soft); }
+.cta { display:block; text-align:center; margin:26px 0 8px; background:var(--teal); color:#fff; text-decoration:none; border-radius:18px; padding:14px; font:600 1.05rem "Fredoka",system-ui,sans-serif; }
+.list { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px; }
+.list a { display:block; background:var(--card); border:2px solid var(--line); border-radius:16px; overflow:hidden; color:inherit; text-decoration:none; }
+.list img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--cream); }
+.list span { display:block; padding:8px 12px; font-weight:600; }
+footer { margin-top:34px; font-size:.85rem; color:var(--soft); border-top:2px solid var(--line); padding-top:12px; }
+footer a { color:var(--teal); }
+"""
+
+def _head(title, desc, path, img=None, extra=""):
+    t, d = _html.escape(title), _html.escape(desc)
+    og = f'<meta property="og:image" content="{SITE}/{img}">' if img else ""
+    return f"""<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t}</title>
+<meta name="description" content="{d}">
+<link rel="canonical" href="{SITE}{path}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}">
+<meta property="og:url" content="{SITE}{path}">
+{og}
+<meta name="theme-color" content="#2F8B89">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>{SEO_CSS}</style>
+{extra}
+<script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body><div class="wrap">
+<div class="top"><a class="brand" href="/">Doces sem açúcar</a><a class="open" href="/">Abrir o livro</a></div>
+"""
+
+FOOT = """<footer>
+<p>Do livro <b>Doces sem açúcar — Receitas para a Família</b>, que nasceu no Dia da Alimentação de 2026 na EB João Villaret (Agrupamento de Escolas João Villaret, Loures), com a Saúde Escolar da UCC Loures, ULS Loures-Odivelas.</p>
+<p><a href="/receitas/">Todas as receitas</a> · <a href="/">Livro interativo</a> · <a href="/doces-sem-acucar-A4.pdf">Livro em PDF</a></p>
+<p>Esta página conta as visitas de forma anónima, sem cookies, só para sabermos quantas pessoas a usam.</p>
+</footer>
+</div></body></html>
+"""
+
+def _title_seo(t):
+    return t if "sem açúcar" in t.lower() else f"{t} sem açúcar"
+
+_os.makedirs(_os.path.join(ROOT, "receitas"), exist_ok=True)
+for r in recipes:
+    path = f"/receitas/{r['id']}/"
+    title = f"{_title_seo(r['title'])} · Doces sem açúcar"
+    desc = _cut(f"{_plain(r['desc'])} Receita doce sem açúcar adicionado, para fazer em família.")
+    ld = {
+        "@context": "https://schema.org", "@type": "Recipe", "name": r["title"],
+        "image": [f"{SITE}/{r['img']}"], "description": _plain(r["desc"]),
+        "recipeCategory": "Sobremesa", "recipeCuisine": "Portuguesa", "inLanguage": "pt-PT",
+        "keywords": "sem açúcar, doces saudáveis, receitas para crianças, receitas em família",
+        "author": {"@type": "Organization", "name": "Saúde Escolar – UCC Loures, ULS Loures-Odivelas"},
+        "recipeIngredient": [_plain(x) for x in r["ingr"]],
+        "recipeInstructions": [{"@type": "HowToStep", "text": _plain(x)} for x in r["prep"]],
+    }
+    if r["meta"].get("Doses"):
+        ld["recipeYield"] = r["meta"]["Doses"]
+    extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+    al = ""
+    if r["allerg"]:
+        _lab = {"gluten": "glúten", "lactose": "lactose", "ovo": "ovo", "frutos": "frutos secos"}
+        def _q(v):
+            v = re.sub(r"^Sim\s*", "", v).strip()
+            if not v: return ""
+            return " " + (v if v.startswith("(") else "(" + v[0].lower() + v[1:] + ")")
+        tem = [_lab.get(k, k) + _q(v) for k, v in r["allerg"].items() if v and v != "—"]
+        tem = [t.replace("\\*", "*") for t in tem]
+        star = any("*" in t for t in tem)
+        al = f'<p class="al"><b>Alergénios:</b> {_html.escape(", ".join(tem)) if tem else "não tem glúten, lactose, ovo nem frutos secos"}.' + ('<br>* Sem glúten apenas se a aveia for certificada "sem glúten".' if star else '') + '</p>'
+    pills = "".join(f"<span><b>{_html.escape(k)}:</b> {_html.escape(v)}</span>" for k, v in r["meta"].items())
+    body = f"""<img class="hero" src="/{r['img']}" alt="Ilustração: {_html.escape(r['title'])}" width="1200" height="690">
+<h1>{_html.escape(r['title'])}</h1>
+<p class="desc">{r['desc']}</p>
+<div class="pills">{pills}</div>
+{al}
+<div class="panel"><h2>Ingredientes</h2><ul>{''.join(f'<li>{x}</li>' for x in r['ingr'])}</ul></div>
+<div class="panel"><h2>Preparação</h2><ol>{''.join(f'<li>{x}</li>' for x in r['prep'])}</ol></div>
+<div class="tip"><h2>Dica</h2><p>{r['tip']}</p></div>
+{f'<p class="credit">{_html.escape(r["credit"])}</p>' if r['credit'] else ''}
+<a class="cta" href="/#{r['id']}">Abrir esta receita no livro interativo ›<br><small>riscar ingredientes, manter o ecrã ligado, dicas das famílias</small></a>
+"""
+    d = _os.path.join(ROOT, "receitas", r["id"])
+    _os.makedirs(d, exist_ok=True)
+    open(_os.path.join(d, "index.html"), "w", encoding="utf-8").write(_adj(_head(title, desc, path, r["img"], extra) + body + FOOT))
+
+# lista de todas as receitas
+lst = "".join(f'<li><a href="/receitas/{r["id"]}/"><img src="/{r["img"]}" alt="" loading="lazy" width="1200" height="690"><span>{_html.escape(r["title"])}</span></a></li>' for r in recipes)
+open(_os.path.join(ROOT, "receitas", "index.html"), "w", encoding="utf-8").write(
+    _head("Receitas de doces sem açúcar para a família · Doces sem açúcar",
+          f"{len(recipes)} receitas de doces sem açúcar adicionado, adoçadas com fruta: bolos, bolachas, mousses, panquecas e muito mais. Do livro Doces sem açúcar da EB João Villaret e da Saúde Escolar UCC Loures.",
+          "/receitas/", "img/capa.jpg")
+    + f"""<h1>Receitas de doces sem açúcar</h1>
+<p class="desc">{len(recipes)} receitas doces sem açúcar adicionado, adoçadas com fruta, partilhadas por alunos, famílias, professores e profissionais de saúde. Fazem parte do livro <b>Doces sem açúcar — Receitas para a Família</b>, que começou na EB João Villaret no Dia da Alimentação de 2026 e continua a crescer.</p>
+<ul class="list">{lst}</ul>
+<a class="cta" href="/">Abrir o livro interativo ›<br><small>procurar receitas pelo que tem em casa, filtrar por alergias</small></a>
+""" + FOOT)
+
+# sitemap e robots
+urls = [SITE + "/", SITE + "/receitas/"] + [f"{SITE}/receitas/{r['id']}/" for r in recipes] + [SITE + "/doces-sem-acucar-A4.pdf"]
+open(_os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+open(_os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+print("SEO:", len(recipes), "páginas de receitas + lista + sitemap + robots")
