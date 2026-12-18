@@ -105,9 +105,12 @@ function criarFormularioSugestoes() {
   if (!pub) pub = ss.insertSheet('Sugestões publicadas');
   pub.clear();
   pub.getRange('A1:C1').setValues([['Receita', 'Dica', 'Nome']]).setFontWeight('bold');
+  // Folhas em português usam ";" entre argumentos e "\\" entre colunas de uma matriz
+  const pt = /^(pt|es|fr|it|de|nl)/.test(ss.getSpreadsheetLocale());
+  const a = pt ? ';' : ',', c = pt ? '\\' : ',';
   pub.getRange('A2').setFormula(
-    '=IFERROR(FILTER({' + ref(R) + ', ' + ref(D) + ', ARRAYFORMULA(IF(' + ref(I) + '="Com o nome que indico abaixo", ' + ref(N) + ', ""))}, ' +
-    'LOWER(TRIM(' + ref(P) + '))="sim"), "")');
+    '=IFERROR(FILTER({' + ref(R) + c + ref(D) + c + 'ARRAYFORMULA(IF(' + ref(I) + '="Com o nome que indico abaixo"' + a + ref(N) + a + '""))}' + a +
+    'LOWER(TRIM(' + ref(P) + '))="sim")' + a + '"")');
   pub.getRange('E1').setValue('Este separador preenche-se sozinho. Não escreva aqui: marque "sim" na coluna Publicar do separador Sugestões.');
 
   // --- Links ---
