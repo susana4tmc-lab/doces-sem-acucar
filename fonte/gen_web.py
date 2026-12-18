@@ -146,6 +146,8 @@ page = r'''<!doctype html>
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
 <meta name="apple-mobile-web-app-title" content="Doces">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -260,6 +262,7 @@ section.block { padding-block: 26px 8px; }
 .inst-note { font-size: .9rem; background: #F6E8CC; border-radius: 12px; padding: 8px 12px; margin: 10px 0 2px; }
 @media (display-mode: standalone) { .install { display: none !important; } }
 @media print { .install { display: none !important; } }
+.credits .privacy { font-size: .8rem; opacity: .75; margin-top: 10px; }
 .printbox { background: var(--card); border: 3px solid var(--ink); border-radius: 22px; padding: 18px; }
 .printbox h2 { font-size: 1.6rem; margin: 0 0 4px; }
 .printbox p { margin: 0 0 12px; color: var(--ink-soft); }
@@ -537,8 +540,8 @@ function home() {
     <h2 id="h-print">Imprimir o livro</h2>
     <p>Estes ficheiros estão sempre na versão mais recente do livro.</p>
     <div class="dl">
-      <a href="doces-sem-acucar-A4.pdf" download><b>Livro completo</b><small>PDF em A4 · ${PDF_A4}</small></a>
-      <a href="doces-sem-acucar-livrinho-A5.pdf" download><b>Livrinho para imprimir em casa</b><small>PDF em A4 deitado, para dobrar ao meio · ${PDF_A5}</small></a>
+      <a href="doces-sem-acucar-A4.pdf" download data-track="/download/livro-a4"><b>Livro completo</b><small>PDF em A4 · ${PDF_A4}</small></a>
+      <a href="doces-sem-acucar-livrinho-A5.pdf" download data-track="/download/livrinho-a5"><b>Livrinho para imprimir em casa</b><small>PDF em A4 deitado, para dobrar ao meio · ${PDF_A5}</small></a>
     </div>
     <p class="howto">Para o livrinho: imprimir em frente e verso, virando pela margem curta. Depois, empilhar as folhas pela ordem, dobrar ao meio e agrafar na dobra.</p>
   </div></section>
@@ -557,6 +560,7 @@ function home() {
     Enf.ª Susana Ferreira, Enfermeira Especialista em Enfermagem Comunitária, na área de Enfermagem de Saúde Familiar | Saúde Escolar – UCC Loures, ULS Loures-Odivelas</p>
     <p><b>Colaboração na recolha das receitas das turmas participantes (2026/2027):</b><br>
     Professoras Ana Galhardas e Elisa Gouveia – Agrupamento de Escolas João Villaret</p>
+    <p class="privacy">Esta página conta as visitas de forma anónima, sem cookies, só para sabermos quantas pessoas a usam.</p>
   </footer>`;
   app.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => {
     filter = b.dataset.f; document.getElementById("ghint").hidden = filter !== "gluten"; renderGrid(); }));
@@ -700,7 +704,24 @@ function route() {
   if (r) recipe(r); else if (c) chapter(c); else home();
   window.scrollTo(0, 0);
   if (r || c) document.title = (r || c).title + " · Doces sem açúcar"; else document.title = "Doces sem açúcar";
+  track(r ? "/receita/" + r.id : c ? "/ler/" + c.id : "/", r ? "/receita/[receita]" : c ? "/ler/[capitulo]" : "/");
 }
+const IS_APP = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let firstView = true;
+function track(path, routeName) {
+  try {
+    if (firstView) {
+      firstView = false;
+      path += location.search;
+      if (IS_APP) window.va("pageview", { route: "/aberto-na-app", path: "/aberto-na-app" });
+    }
+    window.va("pageview", { route: routeName || path, path });
+  } catch (e) {}
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-track]"); if (a) track(a.dataset.track);
+});
+window.addEventListener("appinstalled", () => track("/instalado"));
 window.addEventListener("hashchange", route);
 route();
 </script>
