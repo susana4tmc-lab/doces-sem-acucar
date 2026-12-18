@@ -104,6 +104,7 @@ for title, body in sections:
                 "color": color, "ingr": [inline(x) for x in items(mm.group(1))],
                 "prep": [inline(x) for x in items(mm.group(2))], "tip": inline(tip), "credit": credit,
                 "allerg": al, "need": need, "opt": opt,
+                "ashow": al, "time": meta.get("Tempo", ""), "noOven": bool(re.search(r"não precisa", meta.get("Forno", ""), re.I)),
             })
     else:
         chapters.append({"id": "ler-" + slug(title), "title": title, "html": md(body)})
@@ -126,14 +127,33 @@ def _short(t):
     return t
 for r in recipes:
     r["credit"], r["tip"] = _short(r["credit"]), _short(r["tip"])
+SITE_LANG = os.environ.get("LANG_SITE", "pt")
+SITE_ROOT = os.path.dirname(os.path.abspath(out))
+if SITE_LANG == "en":
+    SITE_ROOT = os.path.dirname(SITE_ROOT)
+    _sp2 = importlib.util.spec_from_file_location("en_site", os.path.join(os.path.dirname(os.path.abspath(__file__)), "en_site.py"))
+    EN = importlib.util.module_from_spec(_sp2); _sp2.loader.exec_module(EN)
+    en_src = re.sub(r"&#91;image:[^\n]*\n", "", open(os.environ["EN_MD"], encoding="utf-8").read())
+    en_rec, en_ch, en_al = EN.parse(en_src, inline, md)
+    assert len(en_rec) == len(recipes), f"livro_en.md tem {len(en_rec)} receitas, livro.md tem {len(recipes)}"
+    assert len(en_ch) == len(chapters), f"livro_en.md tem {len(en_ch)} capítulos, livro.md tem {len(chapters)}"
+    assert len(en_al) == len(recipes), "tabela de alergénios em inglês incompleta"
+    for r, e, a in zip(recipes, en_rec, en_al):
+        r["ptitle"] = r["title"]
+        r.update({k: e[k] for k in ("title", "desc", "meta", "ingr", "prep", "tip", "credit", "time")})
+        r["ashow"] = a if r["allerg"] else None
+        r["img"] = "/" + r["img"]
+    for c, e in zip(chapters, en_ch):
+        c["title"], c["html"] = e["title"], e["html"]
 def _size(name):
-    p = os.path.join(os.path.dirname(os.path.abspath(out)), name)
+    p = os.path.join(SITE_ROOT, name)
     try:
         return f"{os.path.getsize(p) / 1e6:.1f} MB".replace(".", ",")
     except OSError:
         return "PDF"
 PDF_SIZES = {"a4": _size("doces-sem-acucar-A4.pdf"), "a5": _size("doces-sem-acucar-livrinho-A5.pdf")}
-DATA = json.dumps({"recipes": recipes, "chapters": chapters, "pantry": PANTRY, "sat": ING.SATISFY}, ensure_ascii=False)
+_extra = {"plabel": EN.PLABEL, "base": "/en"} if SITE_LANG == "en" else {}
+DATA = json.dumps({"recipes": recipes, "chapters": chapters, "pantry": PANTRY, "sat": ING.SATISFY, **_extra}, ensure_ascii=False)
 
 page = r'''<!doctype html>
 <html lang="pt">
@@ -142,6 +162,7 @@ page = r'''<!doctype html>
 <title>Doces sem açúcar — Receitas para a Família</title>
 <meta name="description" content="Livro gratuito de receitas de doces sem açúcar para a família: bolos, bolachas e sobremesas adoçados com fruta. EB João Villaret e Saúde Escolar UCC Loures.">
 <link rel="canonical" href="https://doces-sem-acucar-jv.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://doces-sem-acucar-jv.vercel.app/en/">
 <meta property="og:title" content="Doces sem açúcar — Receitas para a Família">
 <meta property="og:description" content="Livro gratuito de receitas de doces sem açúcar para a família, adoçadas com fruta.">
 <meta property="og:image" content="https://doces-sem-acucar-jv.vercel.app/img/capa.jpg">
@@ -156,9 +177,6 @@ page = r'''<!doctype html>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta property="og:title" content="Doces sem açúcar — Receitas para a família">
-<meta property="og:description" content="Receitas doces sem açúcar da EB João Villaret.">
-<meta property="og:image" content="img/capa.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -200,6 +218,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-bottom: 4px solid var(--ink); }
 .bar .wrap { display: flex; align-items: center; gap: 10px; min-height: 56px; }
 .bar .brand { font-family: var(--display); font-size: 1.35rem; color: #fff; text-decoration: none; white-space: nowrap; }
+.bar .lang { color: #fff; text-decoration: none; font: 600 .9rem var(--label); border: 2px solid rgba(255,255,255,.6); border-radius: 999px; padding: 3px 10px; margin-right: 8px; }
 .bar .back { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.16); border: 0; border-radius: 999px;
   padding: 6px 14px 6px 10px; font-family: var(--label); font-weight: 500; color: #fff; }
 .bar .back[hidden] { display: none; }
@@ -395,6 +414,7 @@ section.block { padding-block: 26px 8px; }
 <header class="bar"><div class="wrap">
   <a class="brand" href="#">Doces sem açúcar</a>
   <span class="spacer"></span>
+  <a class="lang" id="lang" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
   <button class="back" id="back" type="button" hidden>‹ Receitas</button>
 </div></header>
 <main id="app"><div class="wrap"><h1>Doces sem açúcar — Receitas para a Família</h1><p>Receitas de doces sem açúcar adicionado, adoçadas com fruta, da EB João Villaret e da Saúde Escolar UCC Loures.</p><ul>__SEOLIST__</ul></div></main>
@@ -420,6 +440,8 @@ let have = new Set((store.get("doces-tenho") || []).filter(k => DATA.pantry.incl
 let chipsOpen = false;
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const sat = k => DATA.sat[k] || [k];
+const L = k => (DATA.plabel && DATA.plabel[k]) || k;
+const BASE = DATA.base || "";
 const hasGroup = g => g.some(k => sat(k).some(x => have.has(x)));
 function rank(r) {
   const missing = r.need.filter(g => !hasGroup(g));
@@ -427,7 +449,7 @@ function rank(r) {
 }
 const ALN = { gluten: "Glúten", lactose: "Lactose", ovo: "Ovo", frutos: "Frutos secos" };
 const free = (r, k) => {
-  if (k === "forno") return /não precisa/i.test(r.meta.Forno || "");
+  if (k === "forno") return r.noOven;
   if (!r.allerg) return false;
   const v = r.allerg[k] || "";
   if (k === "gluten" && v.startsWith("Aveia")) return true;
@@ -437,10 +459,10 @@ const free = (r, k) => {
 function card(r, info) {
   const badge = !info ? "" : info.missing.length === 0
     ? `<span class="res ok">Tem tudo!</span>`
-    : `<span class="res miss">Falta: ${esc(info.missing.map(g => g.join(" ou ")).join(", "))}</span>`;
+    : `<span class="res miss">Falta: ${esc(info.missing.map(g => g.map(L).join(" ou ")).join(", "))}</span>`;
   return `<a class="rcard" href="#${r.id}" style="--c:${r.color}">
         <img src="${r.img}" alt="" loading="lazy">
-        <span class="t"><b>${esc(r.title)}</b><small>${esc(r.meta.Tempo || "")}</small>${badge}</span></a>`;
+        <span class="t"><b>${esc(r.title)}</b><small>${esc(r.time || "")}</small>${badge}</span></a>`;
 }
 
 function renderChips() {
@@ -448,9 +470,9 @@ function renderChips() {
   if (!box) return;
   const q = norm(document.getElementById("q").value.trim());
   const sel = DATA.pantry.filter(k => have.has(k));
-  const rest = DATA.pantry.filter(k => !have.has(k) && (!q || norm(k).includes(q)));
+  const rest = DATA.pantry.filter(k => !have.has(k) && (!q || norm(L(k)).includes(q)));
   const shown = (chipsOpen || q) ? rest : rest.slice(0, Math.max(0, 12 - sel.length));
-  box.innerHTML = [...sel, ...shown].map(k => `<button type="button" data-k="${esc(k)}" aria-pressed="${have.has(k)}">${esc(k)}</button>`).join("") ||
+  box.innerHTML = [...sel, ...shown].map(k => `<button type="button" data-k="${esc(k)}" aria-pressed="${have.has(k)}">${esc(L(k))}</button>`).join("") ||
     `<span class="note" style="color:var(--ink-soft);font-size:.88rem">Nenhum ingrediente com esse nome no livro.</span>`;
   document.getElementById("more").hidden = !!q;
   document.getElementById("more").textContent = chipsOpen ? "Mostrar menos" : "Ver todos os ingredientes";
@@ -643,7 +665,7 @@ async function loadTips() {
   return tipsCache;
 }
 async function showTips(r) {
-  const tips = (await loadTips()).filter(t => t.rec === norm(r.title));
+  const tips = (await loadTips()).filter(t => t.rec === norm(r.ptitle || r.title));
   const box = document.getElementById("fam");
   if (!box || !tips.length) return;
   document.getElementById("famlist").innerHTML = tips.map(t =>
@@ -655,8 +677,8 @@ function recipe(r) {
   back.hidden = false;
   const i = DATA.recipes.indexOf(r), prev = DATA.recipes[i - 1], next = DATA.recipes[i + 1];
   const done = store.get("chk-" + r.id) || [];
-  const al = r.allerg ? Object.entries(ALN).map(([k, l]) => {
-    const v = r.allerg[k]; const yes = v && v !== "—";
+  const al = r.ashow ? Object.entries(ALN).map(([k, l]) => {
+    const v = r.ashow[k]; const yes = v && v !== "—";
     return `<span class="${yes ? "yes" : ""}">${yes ? l + (v === "Sim" ? "" : ": " + esc(v)) : "Sem " + l.toLowerCase()}</span>`; }).join("") : "";
   app.innerHTML = `<article class="wrap" style="--c:${r.color}">
     <div class="rhead">
@@ -673,7 +695,7 @@ function recipe(r) {
     <div class="tip"><strong>Dica</strong><p>${r.tip}</p></div>
     ${r.credit ? `<p class="credit">${esc(r.credit)}</p>` : ""}
     <section class="fam" id="fam" hidden aria-labelledby="h-fam"><h2 id="h-fam">💬 Dicas das famílias</h2><div id="famlist"></div></section>
-    ${SUG_FORM ? `<a class="tried" href="${SUG_FORM.replace("RECEITA", encodeURIComponent(r.title))}" target="_blank" rel="noopener">Experimentei! Tenho uma sugestão</a>` : ""}
+    ${SUG_FORM ? `<a class="tried" href="${SUG_FORM.replace("RECEITA", encodeURIComponent(r.ptitle || r.title))}" target="_blank" rel="noopener">Experimentei! Tenho uma sugestão</a>` : ""}
     <div class="tools">
       <button type="button" id="wake" aria-pressed="${wake ? "true" : "false"}">Manter o ecrã ligado</button><small></small>
       <button type="button" id="clear">Limpar ingredientes riscados</button>
@@ -709,7 +731,7 @@ function route() {
   if (r) recipe(r); else if (c) chapter(c); else home();
   window.scrollTo(0, 0);
   if (r || c) document.title = (r || c).title + " · Doces sem açúcar"; else document.title = "Doces sem açúcar — Receitas para a Família";
-  track(r ? "/receita/" + r.id : c ? "/ler/" + c.id : "/", r ? "/receita/[receita]" : c ? "/ler/[capitulo]" : "/");
+  track(BASE + (r ? "/receita/" + r.id : c ? "/ler/" + c.id : "/"), BASE + (r ? "/receita/[receita]" : c ? "/ler/[capitulo]" : "/"));
 }
 const IS_APP = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 let firstView = true;
@@ -718,7 +740,7 @@ function track(path, routeName) {
     if (firstView) {
       firstView = false;
       path += location.search;
-      if (IS_APP) window.va("pageview", { route: "/aberto-na-app", path: "/aberto-na-app" });
+      if (IS_APP) window.va("pageview", { route: BASE + "/aberto-na-app", path: BASE + "/aberto-na-app" });
     }
     window.va("pageview", { route: routeName || path, path });
   } catch (e) {}
@@ -727,11 +749,21 @@ document.addEventListener("click", e => {
   const a = e.target.closest("[data-track]"); if (a) track(a.dataset.track);
 });
 window.addEventListener("appinstalled", () => track("/instalado"));
+document.getElementById("lang").addEventListener("click", e => { e.currentTarget.href = e.currentTarget.getAttribute("href").split("#")[0] + location.hash; });
 window.addEventListener("hashchange", route);
 route();
 </script>
-'''.replace("__SEOLIST__", "".join(f'<li><a href="/receitas/{r["id"]}/">{r["title"]}</a></li>' for r in recipes)).replace("__DATA__", DATA).replace("__PDFA4__", PDF_SIZES["a4"]).replace("__PDFA5__", PDF_SIZES["a5"])
-page = re.sub(r"\((ajustado: [^)]*)\)", r"<em class='adj'>(\1)<\/em>", page)
+'''
+if SITE_LANG == "en":
+    for a, b in EN.UI:
+        assert a in page, "texto da interface não encontrado: " + a[:70]
+        page = page.replace(a, b)
+    missing_pl = [k for k in PANTRY if k not in EN.PLABEL]
+    assert not missing_pl, "ingredientes sem tradução: " + ", ".join(missing_pl)
+_seo_href = (lambda r: f"#{r['id']}") if SITE_LANG == "en" else (lambda r: f"/receitas/{r['id']}/")
+page = page.replace("__SEOLIST__", "".join(f'<li><a href="{_seo_href(r)}">{r["title"]}</a></li>' for r in recipes))
+page = page.replace("__DATA__", DATA).replace("__PDFA4__", PDF_SIZES["a4"]).replace("__PDFA5__", PDF_SIZES["a5"])
+page = re.sub(r"\(((?:ajustado|adjusted): [^)]*)\)", r"<em class='adj'>(\1)<\/em>", page)
 open(out, "w", encoding="utf-8").write(page)
 print(len(recipes), "receitas;", len(chapters), "capítulos;", sum(1 for r in recipes if r["allerg"]), "com alergénios")
 for r in recipes:
@@ -741,6 +773,8 @@ for r in recipes:
 # Páginas simples para os motores de pesquisa (Google): uma por receita,
 # uma lista de receitas, sitemap.xml e robots.txt.
 # ---------------------------------------------------------------------------
+if SITE_LANG != "pt":
+    sys.exit(0)
 import html as _html, os as _os
 SITE = "https://doces-sem-acucar-jv.vercel.app"
 ROOT = _os.path.dirname(_os.path.abspath(out))
@@ -882,7 +916,7 @@ open(_os.path.join(ROOT, "receitas", "index.html"), "w", encoding="utf-8").write
 """ + FOOT)
 
 # sitemap e robots
-urls = [SITE + "/", SITE + "/receitas/"] + [f"{SITE}/receitas/{r['id']}/" for r in recipes] + [SITE + "/doces-sem-acucar-A4.pdf"]
+urls = [SITE + "/", SITE + "/en/", SITE + "/receitas/"] + [f"{SITE}/receitas/{r['id']}/" for r in recipes] + [SITE + "/doces-sem-acucar-A4.pdf"]
 open(_os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")

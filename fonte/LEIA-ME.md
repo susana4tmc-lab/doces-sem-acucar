@@ -54,3 +54,11 @@ os códigos QR leem os links certos.
 - Cacau sempre "100%, sem açúcar"; chocolate negro 70% ou mais; bebidas vegetais "sem açúcar".
 - Assinalar glúten (espelta tem glúten; aveia só sem glúten se certificada), lactose, ovo e frutos secos.
 - Receitas de alunos: "Adaptado da receita de <nome>, <turma>", com nota sobre o que foi mudado.
+
+## Versão em inglês (só online, em /en/)
+
+- `livro_en.md` é a tradução de `livro.md`, com as mesmas receitas pela mesma ordem (o gerador confirma).
+- `en_site.py` tem os textos da interface em inglês e os nomes dos ingredientes da pesquisa.
+- Sempre que entrar ou mudar uma receita, atualizar também `livro_en.md` e gerar as duas páginas:
+  `python3 gen_web.py $W livro.md $R/index.html`
+  `LANG_SITE=en EN_MD=$W/livro_en.md python3 gen_web.py $W livro.md $R/en/index.html`
