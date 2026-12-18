@@ -62,3 +62,8 @@ os códigos QR leem os links certos.
 - Sempre que entrar ou mudar uma receita, atualizar também `livro_en.md` e gerar as duas páginas:
   `python3 gen_web.py $W livro.md $R/index.html`
   `LANG_SITE=en EN_MD=$W/livro_en.md python3 gen_web.py $W livro.md $R/en/index.html`
+
+## Receitas novas (etiqueta "Nova" e linha de novidades)
+
+- Ao juntar uma receita, acrescentar em `gen_web.py`, no dicionário `NOVAS`, o id da receita e a data de entrada, por exemplo `"bolo-de-laranja": "2027-01-10",`.
+- Durante 35 dias a receita aparece com a etiqueta "Nova", no filtro "✨ Novas" e numa linha discreta no topo da página (que cada pessoa pode fechar). Depois desaparece sozinha.

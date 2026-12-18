@@ -167,6 +167,14 @@ section.block { padding-block: 26px 8px; }
 .rcard { display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: inherit; background: var(--card); border: 3px solid var(--ink);
   border-radius: 18px; overflow: hidden; transition: transform .15s ease; }
 .rcard:hover { transform: translateY(-3px); }
+.rcard { position: relative; }
+.rcard .nova { position: absolute; top: 10px; left: 10px; background: var(--cherry); color: #fff; font: 600 .8rem var(--label); padding: 3px 11px; border-radius: 999px; border: 2px solid #fff; }
+.news { display: flex; align-items: center; gap: 6px; margin-top: 14px; }
+.news-go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; text-align: left; background: var(--card); border: 2px solid var(--mustard, #E9A23B); border-radius: 999px; padding: 8px 14px; font: inherit; color: inherit; cursor: pointer; }
+.news-go .txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.news-go b { font-weight: 700; }
+.news-x { background: none; border: 0; font-size: 1.4rem; line-height: 1; color: var(--ink-soft); padding: 4px 8px; cursor: pointer; }
+@media print { .news, .rcard .nova { display: none !important; } }
 .rcard img { display: block; width: 100%; aspect-ratio: 800/460; object-fit: cover; border-bottom: 3px solid var(--ink); }
 .rcard .t { padding: 10px 14px 14px; display: grid; gap: 6px; align-content: start; }
 [style*="--c"] { --ct: color-mix(in srgb, var(--c), #fff var(--lift)); }
@@ -292,7 +300,22 @@ function rank(r) {
   return { missing, got: r.need.length - missing.length };
 }
 const ALN = { gluten: "Gluten", lactose: "Lactose", ovo: "Egg", frutos: "Nuts" };
+const NEW_DAYS = 35;
+const isNew = r => !!r.added && (Date.now() - Date.parse(r.added)) / 864e5 <= NEW_DAYS;
+const NEWS = DATA.recipes.filter(isNew);
+const NEWS_SIG = NEWS.map(r => r.id).sort().join(",");
+if (NEWS.length) FILTERS.splice(1, 0, ["novas", "✨ New"]);
+function newsStrip() {
+  if (!NEWS.length || store.get("doces-novas-visto") === NEWS_SIG) return "";
+  const n = NEWS.length, names = NEWS.map(r => r.title).join(", ");
+  return `<div class="wrap news" id="news"><button type="button" class="news-go" id="newsgo">
+      <span class="ico" aria-hidden="true">✨</span>
+      <span class="txt"><b>${n === 1 ? "1 new recipe" : n + " new recipes"}</b> · ${esc(names)}</span>
+      <span aria-hidden="true">›</span></button>
+      <button type="button" class="news-x" id="newsx" aria-label="Close news">×</button></div>`;
+}
 const free = (r, k) => {
+  if (k === "novas") return isNew(r);
   if (k === "forno") return r.noOven;
   if (!r.allerg) return false;
   const v = r.allerg[k] || "";
@@ -305,7 +328,7 @@ function card(r, info) {
     ? `<span class="res ok">You have it all!</span>`
     : `<span class="res miss">Missing: ${esc(info.missing.map(g => g.map(L).join(" or ")).join(", "))}</span>`;
   return `<a class="rcard" href="#${r.id}" style="--c:${r.color}">
-        <img src="${r.img}" alt="" loading="lazy">
+        <img src="${r.img}" alt="" loading="lazy">${isNew(r) ? `<span class="nova">New</span>` : ""}
         <span class="t"><b>${esc(r.title)}</b><small>${esc(r.time || "")}</small>${badge}</span></a>`;
 }
 
@@ -356,6 +379,7 @@ function home() {
     <div class="ribbon">fruit sweetens, skin and all!</div>
     <p class="sub">Food Day 2026 · EB João Villaret · School Health UCC Loures</p>
   </div></div>
+  ${newsStrip()}
   <section class="wrap install" id="install" hidden>
     <details id="instd">
       <summary><span class="ico">📱</span><span><b>Get the book on your phone</b><small>It gets an icon on your screen, like an app</small></span></summary>
@@ -432,6 +456,16 @@ function home() {
     Teachers Ana Galhardas and Elisa Gouveia – João Villaret School Group</p>
     <p class="privacy">This page counts visits anonymously, with no cookies, just so we know how many people use it.</p>
   </footer>`;
+  const ng = document.getElementById("newsgo");
+  if (ng) {
+    ng.addEventListener("click", () => {
+      filter = "novas"; renderGrid();
+      document.getElementById("h-rec").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("newsx").addEventListener("click", () => {
+      store.set("doces-novas-visto", NEWS_SIG); document.getElementById("news").remove();
+    });
+  }
   app.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => {
     filter = b.dataset.f; document.getElementById("ghint").hidden = filter !== "gluten"; renderGrid(); }));
   const q = document.getElementById("q");

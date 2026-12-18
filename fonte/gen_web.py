@@ -121,6 +121,13 @@ PANTRY = [k for k, _ in sorted(_freq.items(), key=lambda kv: (-kv[1], kv[0]))]
 ONLINE_NAMES = {
     # 6.º D: os encarregados de educação já autorizaram os nomes completos (11/12/2026).
 }
+# Receitas novas: id da receita e data em que entrou (AAAA-MM-DD). Durante 35 dias aparecem
+# com a etiqueta "Nova" e numa linha de novidades no topo da página. Depois desaparecem sozinhas.
+NOVAS = {
+}
+for r in recipes:
+    if r["id"] in NOVAS:
+        r["added"] = NOVAS[r["id"]]
 def _short(t):
     for full, first in ONLINE_NAMES.items():
         t = t.replace(full, first)
@@ -323,6 +330,14 @@ section.block { padding-block: 26px 8px; }
 .rcard { display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: inherit; background: var(--card); border: 3px solid var(--ink);
   border-radius: 18px; overflow: hidden; transition: transform .15s ease; }
 .rcard:hover { transform: translateY(-3px); }
+.rcard { position: relative; }
+.rcard .nova { position: absolute; top: 10px; left: 10px; background: var(--cherry); color: #fff; font: 600 .8rem var(--label); padding: 3px 11px; border-radius: 999px; border: 2px solid #fff; }
+.news { display: flex; align-items: center; gap: 6px; margin-top: 14px; }
+.news-go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; text-align: left; background: var(--card); border: 2px solid var(--mustard, #E9A23B); border-radius: 999px; padding: 8px 14px; font: inherit; color: inherit; cursor: pointer; }
+.news-go .txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.news-go b { font-weight: 700; }
+.news-x { background: none; border: 0; font-size: 1.4rem; line-height: 1; color: var(--ink-soft); padding: 4px 8px; cursor: pointer; }
+@media print { .news, .rcard .nova { display: none !important; } }
 .rcard img { display: block; width: 100%; aspect-ratio: 800/460; object-fit: cover; border-bottom: 3px solid var(--ink); }
 .rcard .t { padding: 10px 14px 14px; display: grid; gap: 6px; align-content: start; }
 [style*="--c"] { --ct: color-mix(in srgb, var(--c), #fff var(--lift)); }
@@ -448,7 +463,22 @@ function rank(r) {
   return { missing, got: r.need.length - missing.length };
 }
 const ALN = { gluten: "Glúten", lactose: "Lactose", ovo: "Ovo", frutos: "Frutos secos" };
+const NEW_DAYS = 35;
+const isNew = r => !!r.added && (Date.now() - Date.parse(r.added)) / 864e5 <= NEW_DAYS;
+const NEWS = DATA.recipes.filter(isNew);
+const NEWS_SIG = NEWS.map(r => r.id).sort().join(",");
+if (NEWS.length) FILTERS.splice(1, 0, ["novas", "✨ Novas"]);
+function newsStrip() {
+  if (!NEWS.length || store.get("doces-novas-visto") === NEWS_SIG) return "";
+  const n = NEWS.length, names = NEWS.map(r => r.title).join(", ");
+  return `<div class="wrap news" id="news"><button type="button" class="news-go" id="newsgo">
+      <span class="ico" aria-hidden="true">✨</span>
+      <span class="txt"><b>${n === 1 ? "1 receita nova" : n + " receitas novas"}</b> · ${esc(names)}</span>
+      <span aria-hidden="true">›</span></button>
+      <button type="button" class="news-x" id="newsx" aria-label="Fechar novidades">×</button></div>`;
+}
 const free = (r, k) => {
+  if (k === "novas") return isNew(r);
   if (k === "forno") return r.noOven;
   if (!r.allerg) return false;
   const v = r.allerg[k] || "";
@@ -461,7 +491,7 @@ function card(r, info) {
     ? `<span class="res ok">Tem tudo!</span>`
     : `<span class="res miss">Falta: ${esc(info.missing.map(g => g.map(L).join(" ou ")).join(", "))}</span>`;
   return `<a class="rcard" href="#${r.id}" style="--c:${r.color}">
-        <img src="${r.img}" alt="" loading="lazy">
+        <img src="${r.img}" alt="" loading="lazy">${isNew(r) ? `<span class="nova">Nova</span>` : ""}
         <span class="t"><b>${esc(r.title)}</b><small>${esc(r.time || "")}</small>${badge}</span></a>`;
 }
 
@@ -512,6 +542,7 @@ function home() {
     <div class="ribbon">a fruta adoça, com casca e tudo!</div>
     <p class="sub">Dia da Alimentação 2026 · EB João Villaret · Saúde Escolar UCC Loures</p>
   </div></div>
+  ${newsStrip()}
   <section class="wrap install" id="install" hidden>
     <details id="instd">
       <summary><span class="ico">📱</span><span><b>Ter o livro no telemóvel</b><small>Fica com um ícone no ecrã, como uma aplicação</small></span></summary>
@@ -589,6 +620,16 @@ function home() {
     <p class="privacy"><a href="/receitas/">Lista de todas as receitas</a></p>
     <p class="privacy">Esta página conta as visitas de forma anónima, sem cookies, só para sabermos quantas pessoas a usam.</p>
   </footer>`;
+  const ng = document.getElementById("newsgo");
+  if (ng) {
+    ng.addEventListener("click", () => {
+      filter = "novas"; renderGrid();
+      document.getElementById("h-rec").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("newsx").addEventListener("click", () => {
+      store.set("doces-novas-visto", NEWS_SIG); document.getElementById("news").remove();
+    });
+  }
   app.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => {
     filter = b.dataset.f; document.getElementById("ghint").hidden = filter !== "gluten"; renderGrid(); }));
   const q = document.getElementById("q");

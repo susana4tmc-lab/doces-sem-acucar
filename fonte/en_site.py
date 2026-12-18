@@ -183,4 +183,8 @@ UI = [
     ('<small>Seguinte ›</small>', '<small>Next ›</small>'),
     ('(r || c).title + " · Doces sem açúcar"; else document.title = "Doces sem açúcar — Receitas para a Família";',
      '(r || c).title + " · Sugar-free treats"; else document.title = "Sugar-free treats — Recipes for the Family";'),
+    ('FILTERS.splice(1, 0, ["novas", "✨ Novas"]);', 'FILTERS.splice(1, 0, ["novas", "✨ New"]);'),
+    ('<b>${n === 1 ? "1 receita nova" : n + " receitas novas"}</b>', '<b>${n === 1 ? "1 new recipe" : n + " new recipes"}</b>'),
+    ('aria-label="Fechar novidades"', 'aria-label="Close news"'),
+    ('`<span class="nova">Nova</span>`', '`<span class="nova">New</span>`'),
 ]
