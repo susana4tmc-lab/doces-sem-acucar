@@ -56,6 +56,8 @@ Nesse dia, alunos, professores e famílias prepararam e partilharam receitas ado
 
 As receitas foram recolhidas e reunidas aqui para chegarem a casa de cada família. Assim, o que se aprendeu na escola pode continuar na cozinha de todos os dias.
 
+O livro continua a crescer: escolas, famílias e profissionais de saúde de outros lugares podem juntar as suas receitas, e cada uma fica identificada com a escola de onde veio.
+
 São receitas simples, com ingredientes fáceis de encontrar. Experimentem-nas com os vossos filhos: cozinhar juntos é uma das melhores formas de as crianças aceitarem novos sabores.
 
 ## Agradecimentos

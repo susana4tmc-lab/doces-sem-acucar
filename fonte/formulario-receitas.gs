@@ -92,6 +92,10 @@ function criarFormulario() {
     .setTitle('Como aparece no livro')
     .setHelpText('Pedimos apenas o mínimo de dados. Não indique apelidos nem dados de saúde de crianças.');
 
+  form.addTextItem()
+    .setTitle('Escola e turma (se a receita veio de uma escola)')
+    .setHelpText('Ex.: EB do Fanqueiro, 4.º B. Se não for de uma escola, pode deixar em branco.');
+
   const ident = form.addMultipleChoiceItem();
   ident.setTitle('Como quer que a receita seja identificada no livro?')
     .setChoices([
